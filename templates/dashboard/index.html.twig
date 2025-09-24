@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ClassBook Dashboard{% endblock %}
+
+{% block stylesheet %}
+    {# gi access ang styles gikan sa assets folder gamit ang assets function???
+    dayun path to css file #}
+    <link rel="stylesheet" href="{{ asset('styles/teacherdashboard.css') }}">
+{% endblock %}
+
+{% block body %}
+<h1 class="text-2xl font-bold mb-6">Teacher's Dashboard</h1>
+
+<div class="class-grid">
+    {# gi loop ang class card from Controller folder naay class array #}
+    {% for class in classes %}
+        <div class="class-card">
+            <div class="class-header">
+                <h3>{{ class.name }}</h3>
+                <p>{{ class.teacher }}</p>
+            </div>
+            <div class="class-body">
+                <p><strong>Students:</strong> {{ class.students }}</p>
+            </div>
+            <div class="class-footer">
+                <a href="#" class="btn">Go to Class</a>
+            </div>
+        </div>
+    {% else %}
+        <p>No classes available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

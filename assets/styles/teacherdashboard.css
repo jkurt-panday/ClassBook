@@ -1,0 +1,72 @@
+/* teacher dashboard stylesheet */
+
+* {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.text-2xl {
+    margin-top: 80px;
+}
+
+.class-grid {
+        margin-top: 4%;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+.class-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.class-card:hover {
+    transform: translateY(-5px);
+}
+
+.class-header {
+    background: linear-gradient(135deg, hsl(145, 63%, 42%), hsl(145, 63%, 42%));
+    color: #fff;
+    padding: 20px;
+}
+
+.class-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.class-body {
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.class-body p {
+    font-family: 'Roboto', sans-serif;
+}
+
+.class-footer {
+    padding: 10px 15px;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+    font-size: 0.9rem;
+    color: #665;
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    background: hsla(145, 63%, 42%, 1);
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.btn:hover {
+    background: hsla(145, 63%, 42%, 0.8);
+}

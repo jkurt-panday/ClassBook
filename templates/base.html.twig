@@ -1,17 +1,63 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}ClassBook{% endblock %}</title>
+    
+    {# {% block link %} #}
+        <link rel="icon" href="{{ asset('images/Asset 9.png') }}" type="image/png">
+    {# {% endblock %} #}
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
+    {% block stylesheets %}
+        {# gi access ang styles gikan sa assets folder gamit ang assets function???
+            dayun path to css file #}
+        <link rel="stylesheet" href="{{ asset('styles/base.css') }}">
+        <link rel="stylesheet" href="{{ asset('styles/teacherdashboard.css') }}">
+    {% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <!-- Hamburger toggle -->
+        <a class="toggler-navbar" id="menu-toggle">
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </a>
+
+        <!-- Logo / Brand -->
+        <a class="logo" href="{{ path('app_dashboard') }}">
+            <img src="{{ asset('images/classbooklogo.png')}}" alt="ClassBook Logo">
+        </a>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <ul>
+            <li class="active">
+                <a href="{{ path('app_dashboard') }}">Classes</a>
+            </li>
+            <li>
+                <a href="#">Announcement</a>
+            </li>
+            <li>
+                <a href="#">Profile</a>
+            </li>
+            <li>
+                <a href="#">Logout</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main class="content">
         {% block body %}{% endblock %}
-    </body>
+    </main>
+
+    {% block javascripts %}
+        <script src="{{ asset('js/hamburgerscript.js') }}"></script>
+    {% endblock %}
+</body>
 </html>
