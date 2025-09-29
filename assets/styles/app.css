@@ -1,3 +1,6 @@
+@import "tailwindcss";
+@source not "../../public";
+
 body {
-    background-color: hsla(145, 63%, 42%, 0.859);
+    background-color: lightgray;
 }

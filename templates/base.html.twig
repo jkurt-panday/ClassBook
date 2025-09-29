@@ -51,13 +51,19 @@
         </ul>
     </div>
 
+
+    
+
+
     <!-- Main Content -->
     <main class="content">
-        {% block body %}{% endblock %}
+        {% block body %}
+            
+        {% endblock %}
     </main>
 
-    {% block javascripts %}
+    {# {% block javascripts %}
         <script src="{{ asset('js/hamburgerscript.js') }}"></script>
-    {% endblock %}
+    {% endblock %} #}
 </body>
 </html>
