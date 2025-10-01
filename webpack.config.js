@@ -14,8 +14,7 @@ Encore
     // only needed for CDN's or subdirectory deploy
     //.setManifestKeyPrefix('build/')
 
-    // tailwind css
-    .enablePostCssLoader()
+    
 
     /*
      * ENTRY CONFIG
@@ -24,6 +23,9 @@ Encore
      * and one CSS file (e.g. app.css) if your JavaScript imports CSS.
      */
     .addEntry('app', './assets/app.js')
+
+    // tailwind css
+    .enablePostCssLoader()
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()

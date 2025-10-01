@@ -3,67 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}ClassBook{% endblock %}</title>
-    
-    {# {% block link %} #}
-        <link rel="icon" href="{{ asset('images/Asset 9.png') }}" type="image/png">
-    {# {% endblock %} #}
 
-    {% block stylesheets %}
-        {# gi access ang styles gikan sa assets folder gamit ang assets function???
-            dayun path to css file #}
-        <link rel="stylesheet" href="{{ asset('styles/base.css') }}">
-        <link rel="stylesheet" href="{{ asset('styles/teacherdashboard.css') }}">
+    <link rel="icon" href="{{ asset('/images/Asset 9.png') }}" type="image/png">
+
+    {% block stylesheets %}      
+        {{ encore_entry_link_tags('app') }}    
     {% endblock %}
-</head>
-<body>
-    <!-- Navbar -->
-    <nav class="navbar">
-        <!-- Hamburger toggle -->
-        <a class="toggler-navbar" id="menu-toggle">
-            <div class="hamburger-menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </a>
 
-        <!-- Logo / Brand -->
-        <a class="logo" href="{{ path('app_dashboard') }}">
-            <img src="{{ asset('images/classbooklogo.png')}}" alt="ClassBook Logo">
-        </a>
-    </nav>
+</head>
+<body class="bg-white">
 
     <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <ul>
-            <li class="active">
-                <a href="{{ path('app_dashboard') }}">Classes</a>
-            </li>
-            <li>
-                <a href="#">Announcement</a>
-            </li>
-            <li>
-                <a href="#">Profile</a>
-            </li>
-            <li>
-                <a href="#">Logout</a>
-            </li>
+    <aside class="fixed top-0 left-0 h-screen w-64 bg-gray-800 text-white shadow-lg">
+    <div class="p-6 text-2xl font-bold border-b border-gray-700">
+        Classbook
+    </div>
+    <nav class="mt-6">
+        <ul class="space-y-2">
+        <li>
+            <a href="#" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            🏠 Dashboard
+            </a>
+        </li>
+        <li>
+            <a href="#" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            📖 Classes
+            </a>
+        </li>
+        <li>
+            <a href="#" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            📢 Announcements
+            </a>
+        </li>
+        <li>
+            <a href="#" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            👨‍🎓 Students
+            </a>
+        </li>
         </ul>
+    </nav>
+    </aside>
     </div>
 
+    {% block javascripts %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleBtn = document.getElementById("menu-toggle");
+            const sidebar = document.getElementById("sidebar");
+            const spans = toggleBtn.querySelectorAll("span");
 
-    
-
-
-    <!-- Main Content -->
-    <main class="content">
-        {% block body %}
-            
-        {% endblock %}
-    </main>
-
-    {# {% block javascripts %}
-        <script src="{{ asset('js/hamburgerscript.js') }}"></script>
-    {% endblock %} #}
+            toggleBtn.addEventListener("click", () => {
+                sidebar.classList.toggle("-translate-x-full");
+                spans[0].classList.toggle("rotate-45");
+                spans[0].classList.toggle("translate-y-2");
+                spans[1].classList.toggle("opacity-0");
+                spans[2].classList.toggle("-rotate-45");
+                spans[2].classList.toggle("-translate-y-2");
+            });
+        });
+    </script>
+    {% endblock %}
 </body>
 </html>
