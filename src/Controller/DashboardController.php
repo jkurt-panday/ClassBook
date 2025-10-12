@@ -23,7 +23,7 @@ class DashboardController extends AbstractController
 
         // uses the 'dashboard' folder from 'template' folder
         return $this->render('dashboard/index.html.twig', [
-            'classes' => $classes,
+            'controller_name' => 'DashboardController'
         ]);
     }
 }

@@ -1,0 +1,7 @@
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn inline-block mt-2 px-6 pt-2 pb-2 mb-4 hover:opacity-80 transition" 
+            style="background-color:#27AE60; color:white; border-radius:5px; border:none; cursor:pointer;">
+        {{ button_label | default('Save') }}
+    </button>
+{{ form_end(form) }}

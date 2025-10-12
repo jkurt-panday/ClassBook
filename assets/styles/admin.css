@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@source "./templates";
+@source "./assets";
+@source not "../../public";
+
+button:hover {
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}

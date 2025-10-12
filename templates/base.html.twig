@@ -1,20 +1,68 @@
+{# templates/base.html.twig #}
 <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+
+        <link rel="icon" href="{{ asset('/images/Asset 9.png') }}" type="image/png">
+
+        {# Symfony Encore or Asset Mapper for CSS/JS #}
+        {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
+        {% endblock %}
+
+        {% block javascripts %}
+            {{ encore_entry_script_tags('app') }}
+        {% endblock %}
+    </head>
+    <body>
+        {# Page content goes here, does not include navbars, headers, footers #}
+        {% block body %}
+
+        {% endblock %}
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{# <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}ClassBook{% endblock %}</title>
 
-    <link rel="icon" href="{{ asset('/images/Asset 9.png') }}" type="image/png">
+    
 
     {% block stylesheets %}      
         {{ encore_entry_link_tags('app') }}    
     {% endblock %}
 
 </head>
-<body class="bg-white">
+<body class="bg-skyblue-400">
 
     <!-- Sidebar -->
-    <aside class="fixed top-0 left-0 h-screen w-64 bg-gray-800 text-white shadow-lg">
+    <aside class="fixed top-0 left-0 h-screen w-64 bg-gray-800 text-white shadow-lg ">
     <div class="p-6 text-2xl font-bold border-b border-gray-700">
         Classbook
     </div>
@@ -64,4 +112,4 @@
     </script>
     {% endblock %}
 </body>
-</html>
+</html> #}
