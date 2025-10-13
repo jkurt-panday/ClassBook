@@ -1,0 +1,63 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Students index{% endblock %}
+
+{% block body %}
+    {# content #}
+    <div class="p-6">
+    <div class="flex items-center justify-between mb-4 ">
+            <h1 class="text-3xl font-bold mb-6">
+                Students
+            </h1>
+
+            <a href="{{ path('app_students_new') }}" 
+                class="inline-block mb-4 px-10 py-2 text-white text-medium font-medium rounded hover:font-bold hover:scale-110"
+                style="background-color:#27AE60;">
+                + Add New Student</a>
+        </div>
+
+    
+
+    <div class="overflow-x-auto bg-white shadow rounded-lg">
+        <table  class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Id</th>
+                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Name</th>
+                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Age</th>
+                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Email</th>
+                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Grade level</th>
+                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+            {% for student in students %}
+                <tr  class="hover:bg-gray-50"
+                     id="table-color">
+                    <td class="px-6 py-4 text-sm text-gray-900">{{ loop.index }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">{{ student.name }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">{{ student.age }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">{{ student.email }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">{{ student.gradeLevel }}</td>
+                    <td class="px-4 py-2 space-x-2">
+                        <a href="{{ path('app_students_show', {'id': student.id}) }}" 
+                        class="text-white inline-block px-2 py-2 mr-3 font-medium rounded border bg-blue-600 hover:opacity-80 hover:underline transition"
+                        >Show</a>
+                        <a href="{{ path('app_students_edit', {'id': student.id}) }}" 
+                        class="text-white inline-block px-2 py-2 mr-3 font-medium rounded border bg-green-600 hover:opacity-80 hover:underline transition"    
+
+                        >Edit</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="px-4 py-2 text-center text-gray-500">No records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+    
+{% endblock %}

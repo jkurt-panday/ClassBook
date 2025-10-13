@@ -19,9 +19,9 @@
             </h1>
 
             <a href="{{ path('app_teachers_new') }}"
-            class="inline-block mb-4 px-10 py-2 text-white text-sm font-medium rounded hover:opacity-90 transition"
+            class="inline-block mb-4 px-10 py-2 text-white text-medium font-medium rounded hover:font-bold hover:scale-110"
             style="background-color:#27AE60;">
-                + Add New
+                + Add New Teacher
             </a>
         </div>
 
@@ -38,8 +38,9 @@
                 </thead>
                 <tbody class="divide-y divide-gray-200">
                 {% for teacher in teachers %}
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 text-sm text-gray-900">{{ teacher.id }}</td>
+                    <tr class="hover:bg-gray-50"
+                        id="table-color">
+                        <td class="px-6 py-4 text-sm text-gray-900">{{ loop.index }}</td>
                         <td class="px-6 py-4 text-sm text-gray-900">{{ teacher.name }}</td>
                         <td class="px-6 py-4 text-sm text-gray-900">{{ teacher.email }}</td>
                         {# <td class="px-6 py-4 text-sm text-gray-500">{{ teacher.password }}</td> #}
