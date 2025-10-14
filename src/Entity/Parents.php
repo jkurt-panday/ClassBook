@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Repository\ParentsRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: ParentsRepository::class)]
 class Parents
@@ -20,7 +22,16 @@ class Parents
     private ?string $email = null;
 
     #[ORM\Column(length: 12)]
+    // ! Ading a constraint for phone number validation
+    #[Assert\NotBlank(message: "Phone number is required.")]
+    #[Assert\Regex(
+        pattern: "/^\+\d{11}$/",
+        message: "Phone number must start with + and 11 digits."
+    )]
     private ?string $contactNumber = null;
+
+    #[ORM\Column(length: 50)]
+    private ?string $password = null;
 
     public function getId(): ?int
     {
@@ -59,6 +70,18 @@ class Parents
     public function setContactNumber(string $contactNumber): static
     {
         $this->contactNumber = $contactNumber;
+
+        return $this;
+    }
+
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+
+    public function setPassword(string $password): static
+    {
+        $this->password = $password;
 
         return $this;
     }

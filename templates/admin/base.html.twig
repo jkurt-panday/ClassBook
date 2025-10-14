@@ -13,8 +13,10 @@
         {% endblock %}
 
         {% block javascripts %}
-            {{ encore_entry_script_tags('app') }}
+        {{ encore_entry_script_tags('app') }}
+        
         {% endblock %}
+        
     </head>
 
     {# ! ADMIN base twig #}
@@ -24,10 +26,12 @@
         <nav class="bg-green-600 border-b h-20 border-gray-200 px-4 py-2 flex items-center justify-between">
             {# Logo div #}
             <div class="flex lg:flex-1 items-center ">
-            <a href="#" class="-m-1.5 p-1.5">
+            <a href="{{ path('admin_dashboard') }}" class="-m-1.5 p-1.5">
                 <img src="{{ asset('images/Asset 3.png') }}" alt="ClassBook logo" class="h-15 w-auto hover:scale-110" />
             </a>
-            <h1 class="ml-5 text-3xl text-white font-bold hover:scale-110">ClassBook</h1>
+            <h1 class="ml-5 text-3xl text-white font-bold hover:scale-110">
+                <a href="{{ path('admin_dashboard') }}">ClassBook</a>
+            </h1>
             </div>
 
             {# Desktop menu #}
@@ -36,7 +40,7 @@
                 <a href="{{ path('app_teachers_index') }}">Teachers</a>
             </h2>
             <h2 class="text-white cursor-pointer text-lg font-medium hover:scale-110 hover:font-extrabold">
-                <a href="http://">Parents</a>
+                <a href="{{ path('app_parents_index') }}">Parents</a>
             </h2>
             <h2 class="text-white cursor-pointer text-lg font-medium hover:scale-110 hover:font-extrabold">
                 <a href="{{ path('app_students_index') }}">Students</a>
@@ -48,7 +52,7 @@
 
             {# Hamburger menu for mobile #}
             <div class="md:hidden flex items-center">
-            <button id="navbar-hamburger" class="text-white focus:outline-none">
+            <button id="navbar-hamburger" class="text-white focus:outline-none hover:scale-110">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M4 6h16M4 12h16M4 18h16"/>
@@ -58,31 +62,32 @@
         </nav>
 
         {# Mobile menu dropdown #}
-        <div id="mobile-menu" class="md:hidden bg-white  text-green-600 px-4 py-2 absolute w-full left-0 top-20 hidden z-50">
-            <h2 class="py-2 cursor-pointer">
-                <a href="http://">Teachers</a>  
+        <div id="mobile-menu" class="md:hidden bg-gray-100  text-green-600 px-4 py-2 absolute w-full left-0 top-20 hidden z-50">
+            <h2 class="py-2 cursor-pointer hover:font-extrabold hover:bg-gray-200">
+                <a href="{{ path('app_teachers_index') }}" class="w-lvh  block text-center py-2"
+                >Teachers</a>
             </h2>
-            <h2 class="py-2 cursor-pointer">
-                <a href="http://">Parents</a>
+            <h2 class="py-2 cursor-pointer hover:font-extrabold hover:bg-gray-200">
+                <a href="{{ path('app_parents_index') }}" class="w-lvh  block text-center py-2"
+                >Parents</a>
             </h2>
-            <h2 class="py-2 cursor-pointer">
-                <a href="http://">Students</a>
+            <h2 class="py-2 cursor-pointer hover:font-extrabold hover:bg-gray-200">
+                <a href="{{ path('app_students_index') }}" class="w-lvh  block text-center py-2"
+                >Students</a>
             </h2>
-            <h2 class="py-2 cursor-pointer">
-                <a href="http://">Classes</a>
+
+            {# TODO classes entity #}
+            <h2 class="py-2 cursor-pointer hover:font-extrabold hover:bg-gray-200">
+                <a href="" class="w-lvh  block text-center py-2"
+                >Classes</a>
             </h2>
         </div>
 
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-            const hamburger = document.getElementById("navbar-hamburger");
-            const mobileMenu = document.getElementById("mobile-menu");
-            hamburger.addEventListener("click", function () {
-                mobileMenu.classList.toggle("hidden");
-            });
-            });
-        </script>
+        
+  <script src="{{ asset('js/hamburgerscript.js') }}"></script>
 
+
+    
         {# Page content goes here, does not include navbars, headers, footers #}
         {% block body %}
 

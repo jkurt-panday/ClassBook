@@ -18,28 +18,28 @@ class StudentsType extends AbstractType
             ->add('name', TextType::class, [
             'label' => 'Student Name',
             'attr' => [
-                'placeholder' => 'Enter name',
+                'placeholder' => 'Enter student name',
                 'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]',
             ],
             ])
             ->add('age', IntegerType::class, [
             'label' => 'Age',
             'attr' => [
-                'placeholder' => 'Enter age',
+                'placeholder' => 'Enter student age',
                 'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]'
             ],
             ])
             ->add('email', EmailType::class, [
             'label' => 'Email Address',
             'attr' => [
-                'placeholder' => 'Enter email',
+                'placeholder' => 'Enter student email',
                 'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]'
             ],
             ])
             ->add('grade_level', IntegerType::class, [
             'label' => 'Grade Level',
             'attr' => [ 
-                'placeholder' => 'Enter grade level',
+                'placeholder' => 'Enter student grade level',
                 'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]'
             ],
             ]);
