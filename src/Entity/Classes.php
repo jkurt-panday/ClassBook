@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\ClassesRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;  // renaming constraints as "Assert"
 
 #[ORM\Entity(repositoryClass: ClassesRepository::class)]
 class Classes
@@ -17,7 +18,17 @@ class Classes
     private ?string $className = null;
 
     #[ORM\Column]
+    // Applying constraints, through limiting the min and max of a number range
+    #[Assert\Range(
+        min: 1,
+        max: 6,
+        notInRangeMessage: 'Grade level must be between {{ min }} and {{ max }}',
+    )]
     private ?int $gradeLevel = null;
+
+    // Entity Relationship,
+    #[ORM\ManyToOne(inversedBy: 'class_handled')]
+    private ?Teachers $assigned_teacher = null;
 
     public function getId(): ?int
     {
@@ -44,6 +55,18 @@ class Classes
     public function setGradeLevel(int $gradeLevel): static
     {
         $this->gradeLevel = $gradeLevel;
+
+        return $this;
+    }
+
+    public function getAssignedTeacher(): ?Teachers
+    {
+        return $this->assigned_teacher;
+    }
+
+    public function setAssignedTeacher(?Teachers $assigned_teacher): static
+    {
+        $this->assigned_teacher = $assigned_teacher;
 
         return $this;
     }
