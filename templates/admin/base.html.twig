@@ -1,4 +1,3 @@
-{# templates/base.html.twig #}
 <!DOCTYPE html>
 <html>
     <head>
@@ -7,15 +6,137 @@
 
         <link rel="icon" href="{{ asset('/images/Asset 9.png') }}" type="image/png">
 
-        {# Symfony Encore or Asset Mapper for CSS/JS #}
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
+
+            <style>
+                /* DataTables custom styling */
+                .dataTables_wrapper {
+                    margin-top: 20px;
+                }
+                
+                .dataTables_length, .dataTables_info, .dataTables_paginate {
+                    margin-bottom: 15px;
+                }
+                
+                .dataTables_filter input {
+                    border: 1px solid #d1d5db;
+                    border-radius: 6px;
+                    padding: 8px 12px;
+                    margin-left: 8px;
+                }
+                
+                .dataTables_length select {
+                    border: 1px solid #d1d5db;
+                    border-radius: 6px;
+                    padding: 6px;
+                }
+                
+                /* Custom table styling */
+                .data-table {
+                    border-radius: 8px;
+                    overflow: hidden;
+                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                }
+                
+                .data-table thead th {
+                    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+                    color: white;
+                    font-weight: 600;
+                    border: none;
+                    padding: 16px 24px;
+                }
+                
+                .data-table tbody tr {
+                    transition: all 0.2s ease;
+                }
+                
+                .data-table tbody tr:hover {
+                    background-color: #f0fdf4;
+                    transform: translateY(-1px);
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                }
+                
+                .data-table tbody td {
+                    border-bottom: 1px solid #e5e7eb;
+                    padding: 16px 24px;
+                }
+                
+                /* DataTables pagination styling */
+                .dataTables_paginate .paginate_button {
+                    padding: 8px 12px;
+                    margin: 0 2px;
+                    border: 1px solid #d1d5db;
+                    border-radius: 6px;
+                    background: white;
+                    color: #374151;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                }
+                
+                .dataTables_paginate .paginate_button:hover {
+                    background: #16a34a;
+                    color: white;
+                    border-color: #16a34a;
+                }
+                
+                .dataTables_paginate .paginate_button.current {
+                    background: #16a34a;
+                    color: white;
+                    border-color: #16a34a;
+                }
+                
+                .dataTables_paginate .paginate_button.disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                }
+            </style>    
         {% endblock %}
 
         {% block javascripts %}
+
+        <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
+
         {{ encore_entry_script_tags('app') }}
         
+        <script>
+            $(document).ready(function() {
+                // Check if DataTable is already initialized
+                if (!$.fn.DataTable.isDataTable('#teachers-table')) {
+                    $('#teachers-table').DataTable({
+                        pageLength: 10,
+                        lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                        responsive: true,
+                        language: {
+                            search: "Search teachers:",
+                            lengthMenu: "Show _MENU_ teachers per page",
+                            info: "Showing _START_ to _END_ of _TOTAL_ teachers",
+                            infoEmpty: "No teachers found",
+                            infoFiltered: "(filtered from _MAX_ total teachers)",
+                            paginate: {
+                                first: "First",
+                                last: "Last",
+                                next: "Next",
+                                previous: "Previous"
+                            }
+                        },
+                        columnDefs: [
+                            { orderable: false, targets: -1 } // Disable sorting on Actions column
+                        ],
+                        initComplete: function() {
+                            // Custom styling for search and length controls
+                            $('.dataTables_length select, .dataTables_filter input').addClass('focus:ring-2 focus:ring-green-500 focus:border-green-500');
+                        }
+                    });
+                }
+            });
+        </script>
+
         {% endblock %}
+
+        
         
     </head>
 
@@ -23,7 +144,7 @@
 
     <body>
         {# navbar #}
-        <nav class="bg-green-600 border-b h-20 border-gray-200 px-4 py-2 flex items-center justify-between">
+        <nav class="bg-green-600  h-20  px-4 py-2 flex items-center justify-between">
             {# Logo div #}
             <div class="flex lg:flex-1 items-center ">
             <a href="{{ path('admin_dashboard') }}" class="-m-1.5 p-1.5">
@@ -34,21 +155,42 @@
             </h1>
             </div>
 
-            {# Desktop menu #}
-            <div class="hidden md:flex space-x-6">
-            <h2 class="text-white cursor-pointer text-lg font-medium hover:scale-110 hover:font-extrabold">
-                <a href="{{ path('app_teachers_index') }}">Teachers</a>
-            </h2>
-            <h2 class="text-white cursor-pointer text-lg font-medium hover:scale-110 hover:font-extrabold">
-                <a href="{{ path('app_parents_index') }}">Parents</a>
-            </h2>
-            <h2 class="text-white cursor-pointer text-lg font-medium hover:scale-110 hover:font-extrabold">
-                <a href="{{ path('app_students_index') }}">Students</a>
-            </h2>
-            <h2 class="text-white cursor-pointer text-lg font-medium hover:scale-110 hover:font-extrabold">
-                <a href="http://">Classes</a>
-            </h2>
-            </div>
+            {# Sidebar navigation #}
+            <aside class="fixed top-0 left-0 h-screen w-64 bg-green-600 text-white shadow-lg z-40 hidden md:flex flex-col">
+                <div class="flex items-center px-6 py-4 ">
+                    <img src="{{ asset('images/Asset 3.png') }}" alt="ClassBook logo" class="h-12 w-auto mr-3" />
+                    <a href="{{ path('admin_dashboard') }}" class="text-2xl font-bold hover:scale-110">ClassBook</a>
+                </div>
+                <nav class="flex-1 mt-6 px-4">
+                    <ul class="space-y-8">
+                        <li>
+                            <h2 class="cursor-pointer text-2xl font-medium hover:scale-110 hover:font-extrabold">
+                                <a href="{{ path('admin_dashboard') }}" class="block px-6 w-full h-full ">Dashboard</a>
+                            </h2>
+                        </li>
+                        <li>
+                            <h2 class="cursor-pointer text-2xl font-medium hover:scale-110 hover:font-extrabold">
+                                <a href="{{ path('app_teachers_index') }}" class="block px-6 w-full h-full ">Teachers</a>
+                            </h2>
+                        </li>
+                        {# <li>
+                            <h2 class="cursor-pointer text-2xl font-medium hover:scale-110 hover:font-extrabold">
+                                <a href="{{ path('app_parents_index') }}" class="block px-6 w-full h-full ">Parents</a>
+                            </h2>
+                        </li> #}
+                        <li>
+                            <h2 class="cursor-pointer text-2xl font-medium hover:scale-110 hover:font-extrabold">
+                                <a href="{{ path('app_students_index') }}" class="block px-6 w-full h-full ">Students</a>
+                            </h2>
+                        </li>
+                        <li>
+                            <h2 class="cursor-pointer text-2xl font-medium hover:scale-110 hover:font-extrabold">
+                                <a href="{{ path('app_classes_index') }}" class="block px-6 w-full h-full ">Classes</a>
+                            </h2>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
 
             {# Hamburger menu for mobile #}
             <div class="md:hidden flex items-center">
@@ -76,22 +218,17 @@
                 >Students</a>
             </h2>
 
-            {# TODO classes entity #}
             <h2 class="py-2 cursor-pointer hover:font-extrabold hover:bg-gray-200">
-                <a href="" class="w-lvh  block text-center py-2"
+                <a href="{{ path('app_classes_index') }}" class="w-lvh  block text-center py-2"
                 >Classes</a>
             </h2>
         </div>
 
-        
-  <script src="{{ asset('js/hamburgerscript.js') }}"></script>
-
-
-    
         {# Page content goes here, does not include navbars, headers, footers #}
-        {% block body %}
-
-        {% endblock %}
+        <div class="md:ml-64">
+            {% block body %}
+            {% endblock %}
+        </div>
     </body>
 </html>
 
