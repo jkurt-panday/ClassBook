@@ -22,6 +22,7 @@ class Parents
     private ?string $email = null;
 
     #[ORM\Column(length: 12)]
+    
     // ! Ading a constraint for phone number validation
     #[Assert\NotBlank(message: "Phone number is required.")]
     #[Assert\Regex(
