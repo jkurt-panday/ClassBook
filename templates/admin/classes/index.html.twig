@@ -1,5 +1,92 @@
 {% extends 'admin/base.html.twig' %}
 
+{% block stylesheets %}
+    {{ parent() }}
+
+    <style>
+        /* DataTables custom styling */
+        .dataTables_wrapper {
+            margin-top: 20px;
+        }
+
+        .dataTables_length, .dataTables_info, .dataTables_paginate {
+            margin-bottom: 15px;
+        }
+
+        .dataTables_filter input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-left: 8px;
+        }
+
+        .dataTables_length select {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 6px;
+        }
+
+        /* Custom table styling */
+        .display {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .display thead th {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 16px 24px;
+        }
+
+        .display tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .display tbody tr:hover {
+            background-color: #f0fdf4;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .display tbody td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 24px;
+        }
+
+        /* DataTables pagination styling */
+        .dataTables_paginate .paginate_button {
+            padding: 8px 12px;
+            margin: 0 2px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dataTables_paginate .paginate_button:hover {
+            background: #16a34a;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .dataTables_paginate .paginate_button.current {
+            background: #16a34a;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+{% endblock %}
+
 {% block title %}Classes index{% endblock %}
 
 {% block body %}
@@ -17,15 +104,15 @@
     </a>
         </div>
 
-    <div class="overflow-x-auto bg-white shadow rounded-lg">
-        <table class="min-w-full divide-y divide-gray-200 data-table">
-            <thead class="bg-gray-100">
+    <div class="bg-white shadow rounded-lg p-6">
+        <table id="classes-table" class="display">
+            <thead>
                 <tr>
-                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Id</th>
-                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Class Name</th>
-                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Grade Level</th>
-                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Assigned Teacher</th> {# Added after make:entity #}
-                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">actions</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">ID</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Class Name</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Grade Level</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Assigned Teacher</th>
+                    <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
@@ -37,12 +124,14 @@
                     <td class="px-6 py-4 text-sm text-gray-900">{{ class.gradeLevel }}</td>
                     <td class="px-6 py-4 text-sm text-gray-900">{{ class.assignedTeacher ? class.assignedTeacher.name : '-' }}</td> {# Added after make:entity #}
                     <td class="px-6 py-4 text-sm text-gray-900">
-                        <a href="{{ path('app_classes_show', {'id': class.id}) }}" 
-                        class="text-white inline-block px-2 py-2 mr-3 font-medium rounded border bg-blue-600 hover:opacity-80 hover:underline transition"
-                        >Show</a>
-                        <a href="{{ path('app_classes_edit', {'id': class.id}) }}"
-                        class="text-white inline-block px-2 py-2 mr-3 font-medium rounded border bg-green-600 hover:opacity-80 hover:underline transition"    
-                        >Edit</a>
+                        <div class="flex space-x-2">
+                                <a href="{{ path('app_classes_show', {'id': class.id}) }}" 
+                                class="text-white inline-block px-2 py-2 mr-3 font-medium rounded border bg-blue-600 hover:opacity-80 hover:underline transition"
+                                >Show</a>
+                                <a href="{{ path('app_classes_edit', {'id': class.id}) }}"
+                                class="text-white inline-block px-2 py-2 mr-3 font-medium rounded border bg-green-600 hover:opacity-80 hover:underline transition"    
+                                >Edit</a>
+                        </div>
                     </td>
                 </tr>
             {% else %}
@@ -54,5 +143,40 @@
         </table>
     </div>
 
-    
+<script>
+    $(document).ready(function() {
+        // Destroy any existing DataTable instance first
+        if ($.fn.DataTable.isDataTable('#classes-table')) {
+            $('#classes-table').DataTable().destroy();
+        }
+
+        // Clear the table content to ensure clean slate
+        $('#classes-table').DataTable({
+            pageLength: 10,
+            lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+            responsive: true,
+            language: {
+                search: "Search classes:",
+                lengthMenu: "Show _MENU_ classes per page",
+                info: "Showing _START_ to _END_ of _TOTAL_ classes",
+                infoEmpty: "No classes found",
+                infoFiltered: "(filtered from _MAX_ total classes)",
+                paginate: {
+                    first: "First",
+                    last: "Last",
+                    next: "Next",
+                    previous: "Previous"
+                }
+            },
+            columnDefs: [
+                { orderable: false, targets: -1 } // Disable sorting on Actions column
+            ],
+            initComplete: function() {
+                // Custom styling for search and length controls
+                $('.dataTables_length select, .dataTables_filter input').addClass('focus:ring-2 focus:ring-green-500 focus:border-green-500');
+            }
+        });
+    });
+</script>
+
 {% endblock %}
