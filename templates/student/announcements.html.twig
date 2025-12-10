@@ -1,0 +1,136 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Announcements - ClassBook{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .announcement-card {
+            /* Applied modern card styling */
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-3px); /* Slightly more prominent lift */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); /* Stronger hover shadow */
+        }
+
+        .announcement-meta {
+            /* Cleaner border separation */
+            border-top: 1px solid #f3f4f6;
+            padding-top: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .audience-badge {
+            display: inline-flex; /* Use flex for vertical centering */
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600; /* Bolder font for prominence */
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .audience-all {
+            background-color: #e0f2fe; /* Light Blue 100 */
+            color: #0c4a6e; /* Dark Blue 800 */
+        }
+
+        .audience-students {
+            background-color: #dcfce7; /* Light Green 100 */
+            color: #166534; /* Dark Green 800 */
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="min-h-screen bg-gray-50">
+    <nav class="bg-white shadow-lg border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <img src="{{ asset('images/Asset 9.png') }}" alt="ClassBook logo" class="h-12 w-auto" />
+                    <h1 class="ml-4 text-2xl font-extrabold text-gray-900 tracking-tight">ClassBook</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="{{ path('app_student_dashboard') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Dashboard</a>
+                    <a href="{{ path('app_student_announcements') }}" class="text-green-700 font-bold border-b-2 border-green-600 px-3 py-2 text-sm">Announcements</a>
+                    
+                    <span class="text-xs text-gray-400">|</span>
+                    <span class="text-sm font-semibold text-gray-700 bg-gray-100 py-1 px-3 rounded-full">Student Portal</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto py-8 sm:px-6 lg:px-8">
+        <div class="px-4 py-6 sm:px-0">
+            <div class="mb-10 border-b border-gray-200 pb-4">
+                <h1 class="text-4xl font-extrabold text-gray-900"> School Updates</h1>
+                <p class="mt-2 text-lg text-gray-600">Stay updated with important notices and updates from your teachers and administration.</p>
+            </div>
+
+            <div class="space-y-8">
+                {% for announcement in announcements %}
+                <div class="announcement-card bg-white shadow-lg border-t-4 border-green-500 overflow-hidden">
+                    <div class="px-6 py-6 sm:p-8">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="text-xl font-extrabold text-gray-900">{{ announcement.title }}</h3>
+                                    
+                                    <span class="audience-badge audience-{{ announcement.targetAudience }}">
+                                        {{ announcement.targetAudienceLabel }}
+                                    </span>
+                                </div>
+
+                                <div class="mt-4 text-base text-gray-700">
+                                    <p class="whitespace-pre-line leading-relaxed">{{ announcement.content }}</p>
+                                </div>
+
+                                <div class="announcement-meta flex flex-wrap items-center justify-between text-sm text-gray-500">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="flex items-center pr-4">
+                                            <span class="font-medium text-gray-600">By {{ announcement.createdBy ? announcement.createdBy.name : 'System' }}</span>
+                                        </div>
+                                        
+                                        <div class="flex items-center pr-4">
+                                            <span class="text-gray-500">{{ announcement.createdAt|date('F j, Y') }} at {{ announcement.createdAt|date('g:i A') }}</span>
+                                        </div>
+                                    </div>
+
+                                    {% if announcement.updatedAt %}
+                                    <div class="mt-3 sm:mt-0 text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
+                                        Last Updated: {{ announcement.updatedAt|date('M j, Y') }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-16 bg-white rounded-xl shadow-lg border border-gray-100">
+                    <svg class="mx-auto h-16 w-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                    </svg>
+                    <h3 class="mt-4 text-lg font-bold text-gray-900">No Announcements Found</h3>
+                    <p class="mt-2 text-base text-gray-500">Check back later for updates from your school or teachers.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if announcements|length > 0 %}
+            <div class="mt-12 text-center border-t pt-6 border-gray-200">
+                <p class="text-md text-gray-500 font-medium">
+                    You have seen all {{ announcements|length }} announcement{{ announcements|length > 1 ? 's' : '' }} posted so far.
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
