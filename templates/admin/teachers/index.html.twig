@@ -6,15 +6,14 @@
 {% endblock %}
 
 
+
 {% block title %}Teachers index{% endblock %}
 
 {% block body %}
-    
-
     {# content #}
     <div class="p-6">
         <div class="flex items-center justify-between mb-4 ">
-            <h1 class="text-3xl font-bold mb-6">
+            <h1 class="text-3xl font-bold mb-6 text-green-600">
                 Teachers
             </h1>
 
@@ -26,13 +25,13 @@
         </div>
 
         <div class="overflow-x-auto bg-white shadow rounded-lg">
-            <table class="min-w-full divide-y divide-gray-200">
+            <table class="min-w-full divide-y divide-gray-200 data-table display" id="teachers-table"
+                    >
                 <thead class="bg-gray-100">
                     <tr>
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">ID</th>
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Name</th>
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Email</th>
-                        {# <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Password</th> #}
                         <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase">Actions</th>
                     </tr>
                 </thead>
