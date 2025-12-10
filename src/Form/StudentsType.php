@@ -40,7 +40,9 @@ class StudentsType extends AbstractType
             'label' => 'Grade Level',
             'attr' => [ 
                 'placeholder' => 'Enter student grade level',
-                'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]'
+                'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]',
+                'min' => 1,
+                'max' => 6,
             ],
             ]);
 
