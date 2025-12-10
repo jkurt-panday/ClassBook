@@ -27,14 +27,21 @@ class Teachers
     /**
      * @var Collection<int, Classes>
      */
-    // Entity Relationship, 
+    // Entity Relationship,
     // one teacher can / have multiple classes
     #[ORM\OneToMany(targetEntity: Classes::class, mappedBy: 'assigned_teacher')]
     private Collection $class_handled;
 
+    /**
+     * @var Collection<int, Announcement>
+     */
+    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'created_by')]
+    private Collection $announcements;
+
     public function __construct()
     {
         $this->class_handled = new ArrayCollection();
+        $this->announcements = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -102,6 +109,36 @@ class Teachers
             // set the owning side to null (unless already changed)
             if ($classHandled->getAssignedTeacher() === $this) {
                 $classHandled->setAssignedTeacher(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Announcement>
+     */
+    public function getAnnouncements(): Collection
+    {
+        return $this->announcements;
+    }
+
+    public function addAnnouncement(Announcement $announcement): static
+    {
+        if (!$this->announcements->contains($announcement)) {
+            $this->announcements->add($announcement);
+            $announcement->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAnnouncement(Announcement $announcement): static
+    {
+        if ($this->announcements->removeElement($announcement)) {
+            // set the owning side to null (unless already changed)
+            if ($announcement->getCreatedBy() === $this) {
+                $announcement->setCreatedBy(null);
             }
         }
 
