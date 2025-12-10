@@ -22,10 +22,10 @@ document.addEventListener("turbo:load", () => {
     }
 
     // hide menu when the focus is on the document
-    document.addEventListener("focusout", () => {
-        mobileMenu.classList.add("hidden");
-        hamburger.classList.remove("open");
-    });
+    // document.addEventListener("focusout", () => {
+    //     mobileMenu.classList.add("hidden");
+    //     hamburger.classList.remove("open");
+    // });
 });
 
 // document.addEventListener("DOMContentLoaded", function () {
