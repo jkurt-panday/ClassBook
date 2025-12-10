@@ -1,52 +1,92 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Students{% endblock %}
+{% block title %}Student Details{% endblock %}
 
 {% block body %}
-    <div class="p-6 max-w-2xl mx-auto bg-white shadow rounded-lg mt-6">
+    {# ! Div container #}
+    <div class="p-6 max-w-4xl mx-auto bg-white shadow rounded-lg mt-6">
         <h1 class="text-2xl font-bold mb-6" style="color:#27AE60;">
             Student Details
         </h1>
 
-            <table class="min-w-full border border-gray-200 rounded mb-6">
-                <tbody class="divide-y divide-gray-200">
-                    <tr>
-                        <th class="px-4 py-2 text-left bg-gray-100 font-medium text-gray-700">ID</th>
-                        <td class="px-4 py-2 text-gray-900">{{ student.id }}</td>
-                    </tr>
-                    <tr>
-                        <th class="px-4 py-2 text-left bg-gray-100 font-medium text-gray-700">Name</th>
-                        <td class="px-4 py-2 text-gray-900">{{ student.name }}</td>
-                    </tr>
-                    <tr>
-                        <th class="px-4 py-2 text-left bg-gray-100 font-medium text-gray-700">Age</th>
-                        <td class="px-4 py-2 text-gray-900">{{ student.age }}</td>
-                    </tr>
-                    <tr>
-                        <th class="px-4 py-2 text-left bg-gray-100 font-medium text-gray-700">Email</th>
-                        <td class="px-4 py-2 text-gray-900">{{ student.email }}</td>
-                    </tr>
-                    <tr>
-                        <th class="px-4 py-2 text-left bg-gray-100 font-medium text-gray-700">Grade Level</th>
-                        <td class="px-4 py-2 text-gray-900">{{ student.gradeLevel }}</td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="mb-6">
+            <div class="bg-gray-50 rounded-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-gray-900">{{ student.name }}</h2>
+                    <div class="flex items-center space-x-2">
+                        <span class="inline-block px-3 py-1 text-sm font-medium bg-green-100 text-green-800 rounded-full">
+                            Student
+                        </span>
+                        <span class="inline-block px-3 py-1 text-sm font-medium bg-blue-100 text-blue-800 rounded-full">
+                            Grade {{ student.gradeLevel }}
+                        </span>
+                    </div>
+                </div>
 
-            <div class="flex justify-between items-center">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-2">Personal Information</h3>
+                        <dl class="space-y-3">
+                            <div>
+                                <dt class="text-sm font-medium text-gray-500">Student ID</dt>
+                                <dd class="text-sm text-gray-900">#{{ student.id }}</dd>
+                            </div>
+                            <div>
+                                <dt class="text-sm font-medium text-gray-500">Full Name</dt>
+                                <dd class="text-sm text-gray-900">{{ student.name }}</dd>
+                            </div>
+                            <div>
+                                <dt class="text-sm font-medium text-gray-500">Age</dt>
+                                <dd class="text-sm text-gray-900">{{ student.age }} years old</dd>
+                            </div>
+                            <div>
+                                <dt class="text-sm font-medium text-gray-500">Email Address</dt>
+                                <dd class="text-sm text-gray-900">{{ student.email }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-2">Academic Information</h3>
+                        <dl class="space-y-3">
+                            <div>
+                                <dt class="text-sm font-medium text-gray-500">Grade Level</dt>
+                                <dd class="text-sm text-gray-900">
+                                    <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+                                        Grade {{ student.gradeLevel }}
+                                    </span>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt class="text-sm font-medium text-gray-500">Academic Status</dt>
+                                <dd class="text-sm text-gray-900">
+                                    <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
+                                        Active Student
+                                    </span>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center">
             <a href="{{ path('app_students_index') }}"
                class="inline-block px-4 py-2 rounded text-white hover:opacity-90 transition"
                style="background-color:#27AE60;">
                 ← Back to list
             </a>
 
-            <a href="{{ path('app_students_edit', {'id': student.id}) }}"
-               class="inline-block px-4 py-2 rounded text-white hover:opacity-90 transition"
-               style="background-color:#27AE60;">
-                Edit
-            </a>
+            <div class="flex space-x-3">
+                <a href="{{ path('app_students_edit', {'id': student.id}) }}"
+                   class="inline-block px-4 py-2 rounded text-white hover:opacity-90 transition"
+                   style="background-color:#27AE60;">
+                    Edit
+                </a>
 
-            {{ include('admin/students/_delete_form.html.twig') }}
+                {{ include('admin/students/_delete_form.html.twig') }}
+            </div>
+        </div>
     </div>
-
 {% endblock %}
