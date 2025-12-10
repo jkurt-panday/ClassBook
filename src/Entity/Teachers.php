@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\TeachersRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: TeachersRepository::class)]
@@ -21,6 +23,19 @@ class Teachers
 
     #[ORM\Column(length: 50)]
     private ?string $password = null;
+
+    /**
+     * @var Collection<int, Classes>
+     */
+    // Entity Relationship, 
+    // one teacher can / have multiple classes
+    #[ORM\OneToMany(targetEntity: Classes::class, mappedBy: 'assigned_teacher')]
+    private Collection $class_handled;
+
+    public function __construct()
+    {
+        $this->class_handled = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -59,6 +74,36 @@ class Teachers
     public function setPassword(string $password): static
     {
         $this->password = $password;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Classes>
+     */
+    public function getClassHandled(): Collection
+    {
+        return $this->class_handled;
+    }
+
+    public function addClassHandled(Classes $classHandled): static
+    {
+        if (!$this->class_handled->contains($classHandled)) {
+            $this->class_handled->add($classHandled);
+            $classHandled->setAssignedTeacher($this);
+        }
+
+        return $this;
+    }
+
+    public function removeClassHandled(Classes $classHandled): static
+    {
+        if ($this->class_handled->removeElement($classHandled)) {
+            // set the owning side to null (unless already changed)
+            if ($classHandled->getAssignedTeacher() === $this) {
+                $classHandled->setAssignedTeacher(null);
+            }
+        }
 
         return $this;
     }
