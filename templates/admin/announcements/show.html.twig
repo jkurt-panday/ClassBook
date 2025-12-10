@@ -1,0 +1,75 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Announcement Details{% endblock %}
+
+{% block body %}
+    {# ! Div container #}
+    <div class="p-6 max-w-4xl mx-auto bg-white shadow rounded-lg mt-6">
+        <h1 class="text-2xl font-bold mb-6" style="color:#27AE60;">
+            Announcement Details
+        </h1>
+
+        <div class="mb-6">
+            <div class="bg-gray-50 rounded-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-gray-900">{{ announcement.title }}</h2>
+                    <div class="flex items-center space-x-2">
+                        {% if announcement.isActive %}
+                            <span class="inline-block px-3 py-1 text-sm font-medium bg-green-100 text-green-800 rounded-full">
+                                Active
+                            </span>
+                        {% else %}
+                            <span class="inline-block px-3 py-1 text-sm font-medium bg-red-100 text-red-800 rounded-full">
+                                Inactive
+                            </span>
+                        {% endif %}
+
+                        <span class="inline-block px-3 py-1 text-sm font-medium bg-blue-100 text-blue-800 rounded-full">
+                            {{ announcement.targetAudienceLabel }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4">
+                    <div class="prose max-w-none">
+                        <p class="text-gray-700 whitespace-pre-line">{{ announcement.content }}</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4 mt-6">
+                    <div class="flex items-center justify-between text-sm text-gray-500">
+                        <div>
+                            <span class="font-medium">Created by:</span> {{ announcement.createdBy ? announcement.createdBy.name : 'System' }}
+                        </div>
+                        <div>
+                            <span class="font-medium">Created on:</span> {{ announcement.createdAt|date('F j, Y \a\t g:i A') }}
+                        </div>
+                    </div>
+                    {% if announcement.updatedAt %}
+                        <div class="mt-2 text-sm text-gray-500">
+                            <span class="font-medium">Last updated:</span> {{ announcement.updatedAt|date('F j, Y \a\t g:i A') }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+            <a href="{{ path('app_announcements_index') }}"
+               class="inline-block px-4 py-2 rounded text-white hover:opacity-90 transition"
+               style="background-color:#27AE60;">
+                ← Back to list
+            </a>
+
+            <div class="flex space-x-3">
+                <a href="{{ path('app_announcements_edit', {'id': announcement.id}) }}"
+                   class="inline-block px-4 py-2 rounded text-white hover:opacity-90 transition"
+                   style="background-color:#27AE60;">
+                    Edit
+                </a>
+
+                {{ include('admin/announcements/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

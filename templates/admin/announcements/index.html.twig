@@ -1,0 +1,263 @@
+{# {% extends 'base.html.twig' %} #}
+{% extends 'admin/base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+
+    <style>
+        /* DataTables custom styling */
+        .dataTables_wrapper {
+            margin-top: 20px;
+        }
+
+        .dataTables_length, .dataTables_info, .dataTables_paginate {
+            margin-bottom: 15px;
+        }
+
+        .dataTables_filter input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-left: 8px;
+        }
+
+        .dataTables_length select {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 6px;
+        }
+
+        /* Custom table styling */
+        .display {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .display thead th {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 16px 24px;
+        }
+
+        .display tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .display tbody tr:hover {
+            background-color: #f0fdf4;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .display tbody td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 24px;
+        }
+
+        /* DataTables pagination styling */
+        .dataTables_paginate .paginate_button {
+            padding: 8px 12px;
+            margin: 0 2px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dataTables_paginate .paginate_button:hover {
+            background: #16a34a;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .dataTables_paginate .paginate_button.current {
+            background: #16a34a;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Status badges */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-inactive {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .audience-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+
+        .audience-all {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .audience-teachers {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .audience-students {
+            background-color: #ecfdf5;
+            color: #065f46;
+        }
+
+        .audience-parents {
+            background-color: #f3e8ff;
+            color: #6b21a8;
+        }
+    </style>
+{% endblock %}
+
+{% block title %}Announcements{% endblock %}
+
+{% block body %}
+    {# content #}
+    <div class="p-6">
+        <div class="flex items-center justify-between mb-4 ">
+            <h1 class="text-3xl font-bold mb-6 text-green-600">
+                Announcements
+            </h1>
+
+            <a href="{{ path('app_announcements_new') }}"
+            class="inline-block mb-4 px-10 py-2 text-white text-medium font-medium rounded hover:font-bold hover:scale-110"
+            style="background-color:#27AE60;">
+                + Create Announcement
+            </a>
+        </div>
+
+        <div class="bg-white shadow rounded-lg p-6">
+            <table id="announcements-table" class="data-table display">
+                <thead>
+                    <tr>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">ID</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Title</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Audience</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Created By</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Created At</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for announcement in announcements %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 text-sm text-gray-900">{{ announcement.id }}</td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                            {{ announcement.title }}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                            <span class="audience-badge audience-{{ announcement.targetAudience }}">
+                                {{ announcement.targetAudienceLabel }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm">
+                            {% if announcement.isActive %}
+                                <span class="status-badge status-active">Active</span>
+                            {% else %}
+                                <span class="status-badge status-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                            {{ announcement.createdBy ? announcement.createdBy.name : 'System' }}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-500">
+                            {{ announcement.createdAt|date('M j, Y') }}
+                        </td>
+                        <td class="px-6 py-4 text-sm">
+                            <div class="flex space-x-2">
+                                <a href="{{ path('app_announcements_show', {'id': announcement.id}) }}"
+                                   class="text-white inline-block px-2 py-2 font-medium rounded border bg-blue-600 hover:opacity-80 hover:underline transition">
+                                   Show
+                                </a>
+                                <a href="{{ path('app_announcements_edit', {'id': announcement.id }) }}"
+                                   class="text-white inline-block px-2 py-2 font-medium rounded border bg-green-600 hover:opacity-80 hover:underline transition">
+                                   Edit
+                                </a>
+
+                                <form method="post" action="{{ path('app_announcements_toggle', {'id': announcement.id}) }}" style="display: inline;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('toggle' ~ announcement.id) }}">
+                                    <button type="submit"
+                                            class="text-white inline-block px-2 py-2 font-medium rounded border hover:opacity-80 transition {{ announcement.isActive ? 'bg-yellow-600' : 'bg-gray-600' }}">
+                                        {{ announcement.isActive ? 'Deactivate' : 'Activate' }}
+                                    </button>
+                                </form>
+
+                                {# {{ include('admin/announcements/_delete_form.html.twig') }} #}
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">No announcements found</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Destroy any existing DataTable instance first
+            if ($.fn.DataTable.isDataTable('#announcements-table')) {
+                $('#announcements-table').DataTable().destroy();
+            }
+
+            // Clear the table content to ensure clean slate
+            $('#announcements-table').DataTable({
+                pageLength: 10,
+                lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                responsive: true,
+                language: {
+                    search: "Search announcements:",
+                    lengthMenu: "Show _MENU_ announcements per page",
+                    info: "Showing _START_ to _END_ of _TOTAL_ announcements",
+                    infoEmpty: "No announcements found",
+                    infoFiltered: "(filtered from _MAX_ total announcements)",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                },
+                columnDefs: [
+                    { orderable: false, targets: -1 } // Disable sorting on Actions column
+                ],
+                initComplete: function() {
+                    // Custom styling for search and length controls
+                    $('.dataTables_length select, .dataTables_filter input').addClass('focus:ring-2 focus:ring-green-500 focus:border-green-500');
+                }
+            });
+        });
+    </script>
+
+{% endblock %}

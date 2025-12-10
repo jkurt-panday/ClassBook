@@ -1,0 +1,11 @@
+<form method="post"
+      action="{{ path('app_announcements_delete', {'id': announcement.id}) }}"
+      onsubmit="return confirm('Are you sure you want to delete this announcement?');"
+      class="inline-block">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ announcement.id) }}">
+
+    <button class="px-4 py-2 rounded text-white hover:opacity-80 transition"
+            style="background-color:red;">
+        Delete
+    </button>
+</form>
