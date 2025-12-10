@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Admin;
 
 use App\Entity\Classes;
 use App\Form\ClassesType;
@@ -11,17 +11,18 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/classes')]
+#[Route('admin/classes')]
 final class ClassesController extends AbstractController
 {
     #[Route(name: 'app_classes_index', methods: ['GET'])]
     public function index(ClassesRepository $classesRepository): Response
     {
-        return $this->render('classes/index.html.twig', [
+        return $this->render('admin/classes/index.html.twig', [
             'classes' => $classesRepository->findAll(),
         ]);
     }
 
+    // CREATE
     #[Route('/new', name: 'app_classes_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -36,20 +37,22 @@ final class ClassesController extends AbstractController
             return $this->redirectToRoute('app_classes_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('classes/new.html.twig', [
+        return $this->render('admin/classes/new.html.twig', [
             'class' => $class,
             'form' => $form,
         ]);
     }
 
+    // READ / SHOW
     #[Route('/{id}', name: 'app_classes_show', methods: ['GET'])]
     public function show(Classes $class): Response
     {
-        return $this->render('classes/show.html.twig', [
+        return $this->render('admin/classes/show.html.twig', [
             'class' => $class,
         ]);
     }
 
+    // EDIT
     #[Route('/{id}/edit', name: 'app_classes_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Classes $class, EntityManagerInterface $entityManager): Response
     {
@@ -62,12 +65,13 @@ final class ClassesController extends AbstractController
             return $this->redirectToRoute('app_classes_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('classes/edit.html.twig', [
+        return $this->render('admin/classes/edit.html.twig', [
             'class' => $class,
             'form' => $form,
         ]);
     }
 
+    // DELETE
     #[Route('/{id}', name: 'app_classes_delete', methods: ['POST'])]
     public function delete(Request $request, Classes $class, EntityManagerInterface $entityManager): Response
     {
