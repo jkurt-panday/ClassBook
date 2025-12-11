@@ -26,8 +26,8 @@
 
       {# ! Sign up and Log in buttons #}  
       <div class="flex flex-1 justify-end ">
-        <a href="#" class="text-sm/6 font-semibold text-gray-100 rounded-md border p-2.5 bg-green-600 hover:bg-green-500 hover:scale-105">Sign up <span aria-hidden="true">+</span></a>
-        <a href="#" class="text-sm/6 font-semibold text-gray-900 rounded-md border p-2.5 ml-5 hover:bg-gray-200 hover:scale-105">Log in <span aria-hidden="true">&rarr;</span></a>
+        <a href="{{ path('app_register') }}" class="text-sm/6 font-semibold text-gray-100 rounded-md border p-2.5 bg-green-600 hover:bg-green-500 hover:scale-105">Sign up <span aria-hidden="true">+</span></a>
+        <a href="{{ path('app_login') }}" class="text-sm/6 font-semibold text-gray-900 rounded-md border p-2.5 ml-5 hover:bg-gray-200 hover:scale-105">Log in <span aria-hidden="true">&rarr;</span></a>
       </div>
     </nav>
 
