@@ -18,6 +18,7 @@ class RegistrationController extends AbstractController
     #[Route('/register', name: 'app_register')]
     public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, Security $security, EntityManagerInterface $entityManager): Response
     {
+        // to prevent from going to /register when logged in
         if ($this->getUser()) {
             $roles = $this->getUser()->getRoles();
     
