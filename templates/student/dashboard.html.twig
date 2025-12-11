@@ -31,19 +31,19 @@
 
 {% block body %}
 <div class="min-h-screen bg-gray-50">
-    <nav class="bg-white shadow-lg border-b border-gray-100">
+    <nav class="bg-green-600 shadow-lg border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <div class="flex items-center">
                     <img src="{{ asset('images/Asset 9.png') }}" alt="ClassBook logo" class="h-12 w-auto" />
-                    <h1 class="ml-4 text-2xl font-extrabold text-gray-900 tracking-tight">ClassBook</h1>
+                    <h1 class="ml-4 text-2xl font-extrabold text-gray-900 tracking-tight px-6 text-white">ClassBook</h1>
                 </div>
                 <div class="flex items-center space-x-6">
-                    <a href="{{ path('app_student_dashboard') }}" class="text-green-700 font-bold border-b-2 border-green-600 px-3 py-2 text-sm">Dashboard</a>
-                    <a href="{{ path('app_student_announcements') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Announcements</a>
+                    <a href="{{ path('app_student_dashboard') }}" class="text-green-700 font-bold border-b-2 border-green-600 px-3 py-2 text-sm text-white">Dashboard</a>
+                    <a href="{{ path('app_student_announcements') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-white">Announcements</a>
                     
-                    <span class="text-xs text-gray-400">|</span>
-                    <span class="text-sm font-semibold text-gray-700 bg-gray-100 py-1 px-3 rounded-full">Student Portal</span>
+                    <span class="text-xs text-gray-400 px-3">|</span>
+                    <a href="{{ path('app_logout') }}" class="text-black hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-black">Logout</a>
                 </div>
             </div>
         </div>
