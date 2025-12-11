@@ -1,0 +1,370 @@
+{% extends 'teacher/base.html.twig' %}
+
+{% block title %}{{ class.className }} - Teacher Portal{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+
+    <style>
+        /* DataTables custom styling */
+        .dataTables_wrapper {
+            margin-top: 20px;
+        }
+
+        .dataTables_length, .dataTables_info, .dataTables_paginate {
+            margin-bottom: 15px;
+        }
+
+        .dataTables_filter input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-left: 8px;
+        }
+
+        .dataTables_length select {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 6px;
+        }
+
+        /* Custom table styling */
+        .display {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .display thead th {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 16px 24px;
+        }
+
+        .display tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .display tbody tr:hover {
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .display tbody td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 24px;
+        }
+
+        /* DataTables pagination styling */
+        .dataTables_paginate .paginate_button {
+            padding: 8px 12px;
+            margin: 0 2px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dataTables_paginate .paginate_button:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .dataTables_paginate .paginate_button.current {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .student-card {
+            transition: all 0.2s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="bg-gray-50 min-h-screen">
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-6 sm:px-0">
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">{{ class.className }}</h1>
+                        <p class="mt-2 text-gray-600">Grade {{ class.gradeLevel }} • {{ enrolledStudents|length }} Students Enrolled</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <a href="{{ path('teacher_classes') }}"
+                           class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                            ← Back to Classes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white overflow-hidden shadow rounded-lg">
+                    <div class="p-5">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-sm font-medium text-gray-500 truncate">Enrolled Students</dt>
+                                    <dd class="text-lg font-medium text-gray-900">{{ enrolledStudents|length }}</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white overflow-hidden shadow rounded-lg">
+                    <div class="p-5">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-sm font-medium text-gray-500 truncate">Grade Level</dt>
+                                    <dd class="text-lg font-medium text-gray-900">Grade {{ class.gradeLevel }}</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white overflow-hidden shadow rounded-lg">
+                    <div class="p-5">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4m-6 0h6m0 0v10a2 2 0 002 2h3a2 2 0 002-2V7m-8 0H8m8 0H8m0 0v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7h6z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-sm font-medium text-gray-500 truncate">Class ID</dt>
+                                    <dd class="text-lg font-medium text-gray-900">#{{ class.id }}</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white overflow-hidden shadow rounded-lg">
+                    <div class="p-5">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-sm font-medium text-gray-500 truncate">Class Teacher</dt>
+                                    <dd class="text-lg font-medium text-gray-900">{{ teacher.name }}</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Enrolled Students -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white shadow rounded-lg">
+                        <div class="px-4 py-5 sm:p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">Enrolled Students ({{ enrolledStudents|length }})</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    Active
+                                </span>
+                            </div>
+                            <p class="mt-1 text-sm text-gray-500">Students currently enrolled in {{ class.className }}</p>
+                        </div>
+
+                        <div class="px-4 py-5 sm:p-6">
+                            {% if enrolledStudents %}
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                    {% for student in enrolledStudents %}
+                                    <div class="student-card flex items-center p-4 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                            <span class="text-white font-medium text-sm">
+                                                {{ student.name|split(' ')|first|slice(0, 1) }}{{ student.name|split(' ')|last|slice(0, 1) }}
+                                            </span>
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-medium text-gray-900 truncate">{{ student.name }}</p>
+                                            <p class="text-sm text-gray-500">Grade {{ student.gradeLevel }}</p>
+                                        </div>
+                                        <a href="{{ path('teacher_class_remove_student', {'id': class.id, 'studentId': student.id}) }}"
+                                           class="text-red-600 hover:text-red-900 text-sm font-medium ml-2"
+                                           onclick="return confirm('Remove {{ student.name }} from this class?')">
+                                            Remove
+                                        </a>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
+                                <!-- Detailed Table View -->
+                                <div class="border-t border-gray-200 pt-6">
+                                    <h4 class="text-sm font-medium text-gray-900 mb-4">Detailed Student List</h4>
+                                    <table id="enrolled-students-table" class="display w-full">
+                                        <thead>
+                                            <tr>
+                                                <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">ID</th>
+                                                <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Name</th>
+                                                <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Age</th>
+                                                <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Email</th>
+                                                <th class="px-4 py-3 text-left text-sm font-semibold text-white uppercase tracking-wider">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        {% for student in enrolledStudents %}
+                                            <tr>
+                                                <td class="px-4 py-3 text-sm text-gray-900">{{ student.id }}</td>
+                                                <td class="px-4 py-3 text-sm font-medium text-gray-900">{{ student.name }}</td>
+                                                <td class="px-4 py-3 text-sm text-gray-900">{{ student.age }}</td>
+                                                <td class="px-4 py-3 text-sm text-gray-900">{{ student.email }}</td>
+                                                <td class="px-4 py-3 text-sm">
+                                                    <a href="{{ path('teacher_class_remove_student', {'id': class.id, 'studentId': student.id}) }}"
+                                                       class="text-red-600 hover:text-red-900 font-medium"
+                                                       onclick="return confirm('Remove {{ student.name }} from this class?')">
+                                                        Remove
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% else %}
+                                <div class="text-center py-8">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                                    </svg>
+                                    <h3 class="mt-2 text-sm font-medium text-gray-900">No students enrolled</h3>
+                                    <p class="mt-1 text-sm text-gray-500">Add students to this class from the available students list.</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Students Sidebar -->
+                <div>
+                    <div class="bg-white shadow rounded-lg">
+                        <div class="px-4 py-5 sm:p-6 border-b border-gray-200">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">Available Students</h3>
+                            <p class="mt-1 text-sm text-gray-500">Students that can be added to this class</p>
+                        </div>
+
+                        <div class="px-4 py-5 sm:p-6">
+                            {% if availableStudents %}
+                                <div class="space-y-3">
+                                    {% for student in availableStudents %}
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center mr-3">
+                                                <span class="text-white font-medium text-xs">
+                                                    {{ student.name|split(' ')|first|slice(0, 1) }}{{ student.name|split(' ')|last|slice(0, 1) }}
+                                                </span>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium text-gray-900">{{ student.name }}</p>
+                                                <p class="text-xs text-gray-500">Grade {{ student.gradeLevel }}</p>
+                                            </div>
+                                        </div>
+                                        <a href="{{ path('teacher_class_add_student', {'id': class.id, 'studentId': student.id}) }}"
+                                           class="text-green-600 hover:text-green-900 text-sm font-medium"
+                                           onclick="return confirm('Add {{ student.name }} to this class?')">
+                                            Add
+                                        </a>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="text-center py-4">
+                                    <p class="text-sm text-gray-500">No additional students available to add.</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if enrolledStudents %}
+<script>
+    $(document).ready(function() {
+        // Destroy any existing DataTable instance first
+        if ($.fn.DataTable.isDataTable('#enrolled-students-table')) {
+            $('#enrolled-students-table').DataTable().destroy();
+        }
+
+        // Initialize DataTable
+        $('#enrolled-students-table').DataTable({
+            pageLength: 10,
+            lengthMenu: [[5, 10, 25, -1], [5, 10, 25, "All"]],
+            responsive: true,
+            language: {
+                search: "Search students:",
+                lengthMenu: "Show _MENU_ students per page",
+                info: "Showing _START_ to _END_ of _TOTAL_ students",
+                infoEmpty: "No students found",
+                infoFiltered: "(filtered from _MAX_ total students)",
+                paginate: {
+                    first: "First",
+                    last: "Last",
+                    next: "Next",
+                    previous: "Previous"
+                }
+            },
+            columnDefs: [
+                { orderable: false, targets: -1 } // Disable sorting on Actions column
+            ],
+            initComplete: function() {
+                // Custom styling for search and length controls
+                $('.dataTables_length select, .dataTables_filter input').addClass('focus:ring-2 focus:ring-blue-500 focus:border-blue-500');
+            }
+        });
+    });
+</script>
+{% endif %}
+
+{% endblock %}

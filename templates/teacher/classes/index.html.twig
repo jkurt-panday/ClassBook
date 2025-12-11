@@ -1,0 +1,235 @@
+{% extends 'teacher/base.html.twig' %}
+
+{% block title %}My Classes - Teacher Portal{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+
+    <style>
+        /* DataTables custom styling */
+        .dataTables_wrapper {
+            margin-top: 20px;
+        }
+
+        .dataTables_length, .dataTables_info, .dataTables_paginate {
+            margin-bottom: 15px;
+        }
+
+        .dataTables_filter input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-left: 8px;
+        }
+
+        .dataTables_length select {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 6px;
+        }
+
+        /* Custom table styling */
+        .display {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .display thead th {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 16px 24px;
+        }
+
+        .display tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .display tbody tr:hover {
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .display tbody td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 24px;
+        }
+
+        /* DataTables pagination styling */
+        .dataTables_paginate .paginate_button {
+            padding: 8px 12px;
+            margin: 0 2px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dataTables_paginate .paginate_button:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .dataTables_paginate .paginate_button.current {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .class-card {
+            transition: all 0.2s ease;
+        }
+
+        .class-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="bg-gray-50 min-h-screen">
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-6 sm:px-0">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">My Classes</h1>
+                <p class="mt-2 text-gray-600">Manage the classes you're assigned to teach.</p>
+            </div>
+
+            <!-- Classes Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                {% for classData in classes %}
+                    <div class="class-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">{{ classData.class.className|slice(0, 2)|upper }}</span>
+                                </div>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    Grade {{ classData.class.gradeLevel }}
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ classData.class.className }}</h3>
+
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">Students:</span>
+                                    <span class="font-medium text-gray-900">{{ classData.studentCount }}</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">Grade:</span>
+                                    <span class="font-medium text-gray-900">{{ classData.class.gradeLevel }}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex space-x-2">
+                                <a href="{{ path('teacher_class_show', {'id': classData.class.id}) }}"
+                                   class="flex-1 bg-blue-600 text-white text-center py-2 px-4 rounded-md text-sm font-medium hover:bg-blue-700 transition">
+                                    View Class
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-span-full text-center py-12">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">No classes assigned</h3>
+                        <p class="mt-1 text-sm text-gray-500">You haven't been assigned to any classes yet.</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Classes Table (Optional detailed view) -->
+            {% if classes %}
+            <div class="bg-white shadow rounded-lg overflow-hidden">
+                <div class="px-4 py-5 sm:p-6 border-b border-gray-200">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Class Details</h3>
+                    <p class="mt-1 max-w-2xl text-sm text-gray-500">Detailed view of all your assigned classes</p>
+                </div>
+
+                <div class="p-6">
+                    <table id="classes-table" class="display">
+                        <thead>
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Class Name</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Grade Level</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Students</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for classData in classes %}
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ classData.class.className }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-900">Grade {{ classData.class.gradeLevel }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-900">{{ classData.studentCount }}</td>
+                                <td class="px-6 py-4 text-sm">
+                                    <a href="{{ path('teacher_class_show', {'id': classData.class.id}) }}"
+                                       class="text-blue-600 hover:text-blue-900 font-medium">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if classes %}
+<script>
+    $(document).ready(function() {
+        // Destroy any existing DataTable instance first
+        if ($.fn.DataTable.isDataTable('#classes-table')) {
+            $('#classes-table').DataTable().destroy();
+        }
+
+        // Initialize DataTable
+        $('#classes-table').DataTable({
+            pageLength: 10,
+            lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+            responsive: true,
+            language: {
+                search: "Search classes:",
+                lengthMenu: "Show _MENU_ classes per page",
+                info: "Showing _START_ to _END_ of _TOTAL_ classes",
+                infoEmpty: "No classes found",
+                infoFiltered: "(filtered from _MAX_ total classes)",
+                paginate: {
+                    first: "First",
+                    last: "Last",
+                    next: "Next",
+                    previous: "Previous"
+                }
+            },
+            columnDefs: [
+                { orderable: false, targets: -1 } // Disable sorting on Actions column
+            ],
+            initComplete: function() {
+                // Custom styling for search and length controls
+                $('.dataTables_length select, .dataTables_filter input').addClass('focus:ring-2 focus:ring-blue-500 focus:border-blue-500');
+            }
+        });
+    });
+</script>
+{% endif %}
+
+{% endblock %}
