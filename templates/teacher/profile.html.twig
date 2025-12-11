@@ -14,7 +14,7 @@
             <!-- Profile Card -->
             <div class="bg-white shadow rounded-lg">
                 <div class="px-4 py-5 sm:p-6">
-                    <div class="flex items-center mb-6">
+                    <div class="flex items-end mb-6 border">
                         <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mr-6">
                             <span class="text-white font-bold text-2xl">
                                 {{ teacher.name|split(' ')|first|slice(0, 1) }}{{ teacher.name|split(' ')|last|slice(0, 1) }}
@@ -28,7 +28,7 @@
 
                     <!-- Profile Information -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
+                        <div class="px-4">
                             <h3 class="text-lg font-medium text-gray-900 mb-4">Personal Information</h3>
                             <dl class="space-y-4">
                                 <div class="flex justify-between">
@@ -46,7 +46,7 @@
                             </dl>
                         </div>
 
-                        <div>
+                        <div class="px-4">
                             <h3 class="text-lg font-medium text-gray-900 mb-4">Teaching Information</h3>
                             <dl class="space-y-4">
                                 <div class="flex justify-between">
