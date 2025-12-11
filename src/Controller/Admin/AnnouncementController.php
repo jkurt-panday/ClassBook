@@ -17,8 +17,16 @@ final class AnnouncementController extends AbstractController
     #[Route(name: 'app_announcements_index', methods: ['GET'])]
     public function index(AnnouncementRepository $announcementRepository): Response
     {
+        // Get all announcements from all teachers and admins
+        $allAnnouncements = $announcementRepository->findAll();
+
+        // Sort by creation date (newest first)
+        usort($allAnnouncements, function($a, $b) {
+            return $b->getCreatedAt() <=> $a->getCreatedAt();
+        });
+
         return $this->render('admin/announcements/index.html.twig', [
-            'announcements' => $announcementRepository->findAll(),
+            'announcements' => $allAnnouncements,
         ]);
     }
 
