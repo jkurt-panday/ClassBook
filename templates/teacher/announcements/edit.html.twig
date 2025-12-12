@@ -1,0 +1,60 @@
+{% extends 'teacher/base.html.twig' %}
+
+{% block title %}Edit Announcement - Teacher Portal{% endblock %}
+
+{% block body %}
+<div class="bg-gray-50 min-h-screen">
+    <div class="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-6 sm:px-0">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Edit Announcement</h1>
+                <p class="mt-2 text-gray-600">Update your announcement details.</p>
+            </div>
+
+            <div class="bg-white shadow rounded-lg overflow-hidden">
+                <div class="px-4 py-5 sm:p-6">
+                    {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
+
+                        <div>
+                            {{ form_label(form.title, 'Announcement Title', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                            {{ form_widget(form.title, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                            {{ form_errors(form.title) }}
+                        </div>
+
+                        <div>
+                            {{ form_label(form.content, 'Content', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                            {{ form_widget(form.content, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500', 'rows': 6}}) }}
+                            {{ form_errors(form.content) }}
+                        </div>
+
+                        <div>
+                            {{ form_label(form.target_audience, 'Target Audience', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                            {{ form_widget(form.target_audience, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                            {{ form_errors(form.target_audience) }}
+                            <p class="mt-1 text-sm text-gray-500">Choose who should see this announcement.</p>
+                        </div>
+
+                        <div class="flex items-center">
+                            {{ form_widget(form.is_active, {'attr': {'class': 'h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded'}}) }}
+                            {{ form_label(form.is_active, 'Publish immediately', {'label_attr': {'class': 'ml-2 block text-sm text-gray-900'}}) }}
+                            {{ form_errors(form.is_active) }}
+                        </div>
+
+                        <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                            <a href="{{ path('teacher_announcements_show', {'id': announcement.id}) }}"
+                               class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                Cancel
+                            </a>
+                            <button type="submit"
+                                    class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                Update Announcement
+                            </button>
+                        </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

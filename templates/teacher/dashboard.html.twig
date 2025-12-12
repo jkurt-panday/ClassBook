@@ -85,7 +85,7 @@
                         </div>
                         <div class="ml-5 w-0 flex-1">
                             <dl>
-                                <dt class="text-sm font-semibold text-gray-500 truncate uppercase">My Announcements</dt>
+                                <dt class="text-sm font-semibold text-gray-500 truncate uppercase">Announcements</dt>
                                 <dd class="mt-1 text-3xl font-extrabold text-gray-900">{{ recentAnnouncements|length }}</dd>
                             </dl>
                         </div>
@@ -133,7 +133,7 @@
                             <a href="{{ path('teacher_class_show', {'id': class.id}) }}" class="flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 rounded-lg border-l-4 border-blue-500 transition duration-150">
                                 <div class="flex items-center">
                                     <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
-                                        <span class="text-white font-bold text-md">{{ class.className|slice(0, 1)|upper }}{{ class.className|split(' ')|length > 1 ? class.className|split(' ')[1]|slice(0, 1)|upper : '' }}</span>
+                                        {# <span class="text-white font-bold text-md">{{ class.className|slice(0, 1)|upper }}{{ class.className|split(' ')|length > 1 ? class.className|split(' ')[1]|slice(0, 1)|upper : '' }}</span> #}
                                     </div>
                                     <div class="ml-4">
                                         <p class="text-md font-bold text-gray-900">{{ class.className }}</p>
