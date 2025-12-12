@@ -12,7 +12,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use App\Service\ActivityLogger;
 
 #[Route('/admin/teachers')]
 final class TeachersController extends AbstractController
@@ -26,7 +25,7 @@ final class TeachersController extends AbstractController
     }
 
     #[Route('/new', name: 'app_teachers_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager, ActivityLogger $activityLogger, UserPasswordHasherInterface $userPasswordHasher): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
         $teacher = new Teachers();
         $form = $this->createForm(TeachersType::class, $teacher);
@@ -53,11 +52,6 @@ final class TeachersController extends AbstractController
             $entityManager->persist($teacher);
             $entityManager->flush();
 
-            $activityLogger->log(
-                'Created Teacher',
-                'Teacher ID: ' . $teacher->getId()
-            );
-
             $this->addFlash('success', sprintf('Teacher "%s" created successfully! Login credentials: Username: %s, Password: password123',
                 $teacher->getName(), $username));
 
@@ -79,18 +73,13 @@ final class TeachersController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_teachers_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Teachers $teacher, EntityManagerInterface $entityManager, ActivityLogger $activityLogger ): Response
+    public function edit(Request $request, Teachers $teacher, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(TeachersType::class, $teacher);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-
-            $activityLogger->log(
-                'Edited Teacher',
-                'Teacher ID: ' . $teacher->getId()
-            );
 
             return $this->redirectToRoute('app_teachers_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -102,7 +91,7 @@ final class TeachersController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_teachers_delete', methods: ['POST'])]
-    public function delete(Request $request, Teachers $teacher, EntityManagerInterface $entityManager, ActivityLogger $activityLogger): Response
+    public function delete(Request $request, Teachers $teacher, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$teacher->getId(), $request->getPayload()->getString('_token'))) {
             // Check if teacher has assigned classes
@@ -143,11 +132,6 @@ final class TeachersController extends AbstractController
             $entityManager->remove($teacher);
             $entityManager->flush();
 
-            $activityLogger->log(
-                'Deleted Teacher',
-                'Teacher ID: ' . $teacher->getId()
-            );
-
             $this->addFlash('success', sprintf('Teacher "%s" has been deleted successfully.', $teacher->getName()));
         }
 
@@ -157,7 +141,7 @@ final class TeachersController extends AbstractController
     #[Route('/{id}/create-user', name: 'app_teachers_create_user', methods: ['POST'])]
     public function createUserAccount(
         Teachers $teacher,
-        EntityManagerInterface $entityManager, ActivityLogger $activityLogger,
+        EntityManagerInterface $entityManager,
         UserPasswordHasherInterface $userPasswordHasher
     ): Response {
         // Check if teacher already has a user account
