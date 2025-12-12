@@ -6,6 +6,7 @@ use App\Repository\AnnouncementRepository;
 use App\Repository\ClassesRepository;
 use App\Repository\StudentsRepository;
 use App\Repository\TeachersRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -18,12 +19,29 @@ class TeacherDashboardController extends AbstractController
         ClassesRepository $classesRepository,
         StudentsRepository $studentsRepository,
         AnnouncementRepository $announcementRepository,
-        TeachersRepository $teachersRepository
+        TeachersRepository $teachersRepository,
+        EntityManagerInterface $entityManager
     ): Response {
-        // For now, we'll get the first teacher - you should implement proper authentication
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('No teacher found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                $this->addFlash('error', 'No teacher profiles found. Please contact your administrator.');
+                return $this->redirectToRoute('app_dashboard');
+            }
         }
 
         // Get classes assigned to this teacher
@@ -54,12 +72,28 @@ class TeacherDashboardController extends AbstractController
     }
 
     #[Route('/profile', name: 'teacher_profile')]
-    public function profile(TeachersRepository $teachersRepository): Response
+    public function profile(TeachersRepository $teachersRepository, EntityManagerInterface $entityManager): Response
     {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                $this->addFlash('error', 'No teacher profiles found. Please contact your administrator.');
+                return $this->redirectToRoute('app_dashboard');
+            }
         }
 
         return $this->render('teacher/profile.html.twig', [

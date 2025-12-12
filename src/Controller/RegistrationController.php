@@ -2,6 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\Teachers;
+use App\Entity\Students;
+use App\Entity\Parents;
 use App\Entity\User;
 use App\Form\RegistrationFormType;
 use App\Security\LogInAuthenticator;
@@ -61,21 +64,57 @@ class RegistrationController extends AbstractController
 
             /** @var User $user */
             $user = $form->getData();
-        
+
             // hash the password
             $hashedPassword = $userPasswordHasher->hashPassword(
                 $user,
                 $form->get('plainPassword')->getData()
             );
             $user->setPassword($hashedPassword);
-        
+
             // set the selected role manually (wrap it in an array)
             $selectedRole = $form->get('roles')->getData();
             $user->setRoles([$selectedRole]);
-        
+
+            // Create profile entity based on role
+            switch ($selectedRole) {
+                case 'ROLE_TEACHER':
+                    $profile = new Teachers();
+                    $profile->setName($user->getUsername()); // Use username as initial name
+                    $profile->setEmail($user->getUsername() . '@example.com'); // Default email
+                    $profile->setPassword($hashedPassword); // Store hashed password in profile too
+                    $profile->setUser($user);
+                    $entityManager->persist($profile);
+                    break;
+
+                case 'ROLE_STUDENT':
+                    $profile = new Students();
+                    $profile->setName($user->getUsername()); // Use username as initial name
+                    $profile->setEmail($user->getUsername() . '@example.com'); // Default email
+                    $profile->setPassword($hashedPassword); // Store hashed password
+                    $profile->setAge(0); // Will be updated later
+                    $profile->setGradeLevel(1); // Default grade
+                    $profile->setUser($user);
+                    $entityManager->persist($profile);
+                    break;
+
+                case 'ROLE_PARENT':
+                    $profile = new Parents();
+                    $profile->setName($user->getUsername()); // Use username as initial name
+                    $profile->setEmail($user->getUsername() . '@example.com'); // Default email
+                    $profile->setContactNumber('+12345678901'); // Default contact
+                    $profile->setPassword($hashedPassword); // Store hashed password in profile too
+                    $profile->setUser($user);
+                    $entityManager->persist($profile);
+                    break;
+            }
+
             $entityManager->persist($user);
             $entityManager->flush();
-        
+
+            // Add success message
+            $this->addFlash('success', 'Account created successfully! You can now log in.');
+
             return $this->redirectToRoute('app_login');
         }
         

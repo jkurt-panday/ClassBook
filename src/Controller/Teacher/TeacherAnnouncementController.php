@@ -18,10 +18,25 @@ class TeacherAnnouncementController extends AbstractController
     #[Route('', name: 'teacher_announcements')]
     public function index(AnnouncementRepository $announcementRepository, TeachersRepository $teachersRepository): Response
     {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Get all announcements created by this teacher
@@ -36,10 +51,25 @@ class TeacherAnnouncementController extends AbstractController
     #[Route('/new', name: 'teacher_announcements_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager, TeachersRepository $teachersRepository): Response
     {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         $announcement = new Announcement();
@@ -65,10 +95,25 @@ class TeacherAnnouncementController extends AbstractController
     #[Route('/{id}', name: 'teacher_announcements_show', methods: ['GET'])]
     public function show(Announcement $announcement, TeachersRepository $teachersRepository): Response
     {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Check if this announcement was created by the teacher
@@ -85,10 +130,25 @@ class TeacherAnnouncementController extends AbstractController
     #[Route('/{id}/edit', name: 'teacher_announcements_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Announcement $announcement, EntityManagerInterface $entityManager, TeachersRepository $teachersRepository): Response
     {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Check if this announcement was created by the teacher
@@ -116,10 +176,25 @@ class TeacherAnnouncementController extends AbstractController
     #[Route('/{id}', name: 'teacher_announcements_delete', methods: ['POST'])]
     public function delete(Request $request, Announcement $announcement, EntityManagerInterface $entityManager, TeachersRepository $teachersRepository): Response
     {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Check if this announcement was created by the teacher
@@ -140,10 +215,25 @@ class TeacherAnnouncementController extends AbstractController
     #[Route('/{id}/toggle', name: 'teacher_announcements_toggle', methods: ['POST'])]
     public function toggle(Request $request, Announcement $announcement, EntityManagerInterface $entityManager, TeachersRepository $teachersRepository): Response
     {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Check if this announcement was created by the teacher

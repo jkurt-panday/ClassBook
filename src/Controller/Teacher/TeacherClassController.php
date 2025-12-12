@@ -17,12 +17,27 @@ use Symfony\Component\Routing\Attribute\Route;
 class TeacherClassController extends AbstractController
 {
     #[Route('', name: 'teacher_classes')]
-    public function index(ClassesRepository $classesRepository, TeachersRepository $teachersRepository): Response
+    public function index(ClassesRepository $classesRepository, TeachersRepository $teachersRepository, EntityManagerInterface $entityManager): Response
     {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Get classes assigned to this teacher
@@ -47,12 +62,28 @@ class TeacherClassController extends AbstractController
     public function show(
         Classes $class,
         StudentsRepository $studentsRepository,
-        TeachersRepository $teachersRepository
+        TeachersRepository $teachersRepository,
+        EntityManagerInterface $entityManager
     ): Response {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Check if this class is assigned to the teacher
@@ -83,10 +114,25 @@ class TeacherClassController extends AbstractController
         TeachersRepository $teachersRepository,
         EntityManagerInterface $entityManager
     ): Response {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Check if this class is assigned to the teacher
@@ -114,10 +160,25 @@ class TeacherClassController extends AbstractController
         TeachersRepository $teachersRepository,
         EntityManagerInterface $entityManager
     ): Response {
-        // For now, get the first teacher - implement proper authentication later
-        $teacher = $teachersRepository->findOneBy([]);
+        // Get the currently authenticated user
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // Find the teacher profile associated with this user
+        $teacher = $teachersRepository->findOneBy(['user' => $user]);
         if (!$teacher) {
-            throw $this->createNotFoundException('Teacher not found');
+            // For existing teachers without user relationships, link the first available teacher
+            $teacher = $teachersRepository->findOneBy([]);
+            if ($teacher) {
+                // Link this teacher to the user account
+                $teacher->setUser($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'Your teacher profile has been linked to your account.');
+            } else {
+                throw $this->createNotFoundException('No teacher profiles found. Please contact administrator.');
+            }
         }
 
         // Check if this class is assigned to the teacher
