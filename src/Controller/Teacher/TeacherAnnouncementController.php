@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Service\ActivityLogger;
 
 #[Route('/teacher/announcements')]
 class TeacherAnnouncementController extends AbstractController
@@ -49,7 +50,7 @@ class TeacherAnnouncementController extends AbstractController
     }
 
     #[Route('/new', name: 'teacher_announcements_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager, TeachersRepository $teachersRepository): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, ActivityLogger $activityLogger, TeachersRepository $teachersRepository): Response
     {
         // Get the currently authenticated user
         $user = $this->getUser();
@@ -80,6 +81,11 @@ class TeacherAnnouncementController extends AbstractController
             $announcement->setCreatedBy($teacher);
             $entityManager->persist($announcement);
             $entityManager->flush();
+
+            $activityLogger->log(
+                'Created teacher announcement',
+                'Announcement ID: ' . $announcement->getId()
+            );
 
             $this->addFlash('success', 'Announcement created successfully!');
             return $this->redirectToRoute('teacher_announcements', [], Response::HTTP_SEE_OTHER);
@@ -128,7 +134,7 @@ class TeacherAnnouncementController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'teacher_announcements_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Announcement $announcement, EntityManagerInterface $entityManager, TeachersRepository $teachersRepository): Response
+    public function edit(Request $request, Announcement $announcement, EntityManagerInterface $entityManager, ActivityLogger $activityLogger, TeachersRepository $teachersRepository): Response
     {
         // Get the currently authenticated user
         $user = $this->getUser();
@@ -161,6 +167,11 @@ class TeacherAnnouncementController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+
+            $activityLogger->log(
+                'Edited announcement',
+                'Announcement ID: ' . $announcement->getId()
+            );
 
             $this->addFlash('success', 'Announcement updated successfully!');
             return $this->redirectToRoute('teacher_announcements', [], Response::HTTP_SEE_OTHER);

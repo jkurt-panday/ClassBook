@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use App\Service\ActivityLogger;
 
 // #[Route('/teacher')]
 class TeacherDashboardController extends AbstractController
@@ -25,7 +26,8 @@ class TeacherDashboardController extends AbstractController
         StudentsRepository $studentsRepository,
         AnnouncementRepository $announcementRepository,
         TeachersRepository $teachersRepository,
-        EntityManagerInterface $entityManager
+        EntityManagerInterface $entityManager,
+        ActivityLogger $activityLogger
     ): Response {
         // Get the currently authenticated user
         $user = $this->getUser();
@@ -81,7 +83,8 @@ class TeacherDashboardController extends AbstractController
         Request $request,
         TeachersRepository $teachersRepository,
         EntityManagerInterface $entityManager,
-        UserPasswordHasherInterface $passwordHasher
+        UserPasswordHasherInterface $passwordHasher,
+        ActivityLogger $activityLogger
     ): Response {
         // Get the currently authenticated user
         $user = $this->getUser();
@@ -116,6 +119,11 @@ class TeacherDashboardController extends AbstractController
         // Handle profile update
         if ($profileForm->isSubmitted() && $profileForm->isValid()) {
             $entityManager->flush();
+
+            $activityLogger->log(
+                'Updated teacher profile',
+                'Profile ID: ' . $teacher->getId()
+            );
             $this->addFlash('success', 'Profile updated successfully!');
             return $this->redirectToRoute('teacher_profile'); // Redirect to refresh the page
         }
@@ -160,6 +168,11 @@ class TeacherDashboardController extends AbstractController
                 $entityManager->persist($dbUser);
                 $entityManager->persist($teacher);
                 $entityManager->flush();
+
+                $activityLogger->log(
+                    'Updated teacher password',
+                    'Profile ID: ' . $teacher->getId()
+                );
 
                 // Verify the change was saved
                 $entityManager->clear(); // Clear cache

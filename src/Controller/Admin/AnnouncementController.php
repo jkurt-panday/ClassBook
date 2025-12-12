@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Service\ActivityLogger;
 
 #[Route('/admin/announcements')]
 final class AnnouncementController extends AbstractController
@@ -31,7 +32,7 @@ final class AnnouncementController extends AbstractController
     }
 
     #[Route('/new', name: 'app_announcements_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, ActivityLogger $activityLogger): Response
     {
         $announcement = new Announcement();
         $form = $this->createForm(AnnouncementType::class, $announcement);
@@ -47,6 +48,11 @@ final class AnnouncementController extends AbstractController
 
             $entityManager->persist($announcement);
             $entityManager->flush();
+
+            $activityLogger->log(
+                'Created announcement',
+                'Announcement ID: ' . $announcement->getId()
+            );
 
             return $this->redirectToRoute('app_announcements_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -66,13 +72,18 @@ final class AnnouncementController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_announcements_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Announcement $announcement, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Announcement $announcement, EntityManagerInterface $entityManager, ActivityLogger $activityLogger): Response
     {
         $form = $this->createForm(AnnouncementType::class, $announcement);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+
+            $activityLogger->log(
+                'Edit announcement',
+                'Announcement ID: ' . $announcement->getId()
+            );
 
             return $this->redirectToRoute('app_announcements_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -84,22 +95,32 @@ final class AnnouncementController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_announcements_delete', methods: ['POST'])]
-    public function delete(Request $request, Announcement $announcement, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, Announcement $announcement, EntityManagerInterface $entityManager, ActivityLogger $activityLogger): Response
     {
         if ($this->isCsrfTokenValid('delete'.$announcement->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($announcement);
             $entityManager->flush();
+
+            $activityLogger->log(
+                'Deleted announcement',
+                'Announcement ID: ' . $announcement->getId()
+            );
         }
 
         return $this->redirectToRoute('app_announcements_index', [], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/{id}/toggle', name: 'app_announcements_toggle', methods: ['POST'])]
-    public function toggle(Request $request, Announcement $announcement, EntityManagerInterface $entityManager): Response
+    public function toggle(Request $request, Announcement $announcement, EntityManagerInterface $entityManager, ActivityLogger $activityLogger): Response
     {
         if ($this->isCsrfTokenValid('toggle'.$announcement->getId(), $request->getPayload()->getString('_token'))) {
             $announcement->setIsActive(!$announcement->isActive());
             $entityManager->flush();
+
+            $activityLogger->log(
+                'Toggled announcement',
+                'Announcement ID: ' . $announcement->getId()
+            );
         }
 
         return $this->redirectToRoute('app_announcements_index', [], Response::HTTP_SEE_OTHER);
