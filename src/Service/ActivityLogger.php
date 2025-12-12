@@ -29,7 +29,7 @@ class ActivityLogger
         $log = new ActivityLog();
         $log->setAction($action);
         $log->setTargetData($setTargetData);
-        $log->setCreateAt(new \DateTime());
+        $log->setCreatedAt(new DateTime());
         $log->setIpAddress($request?->getClientIp());
 
         if ($user) {
