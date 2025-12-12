@@ -144,7 +144,7 @@
 
     <body>
         {# navbar #}
-        <nav class="bg-green-600  h-20  px-4 py-2 flex items-center justify-between">
+        <nav class="bg-green-600  h-20  px-4 py-2 flex items-center justify-between lg:hidden">
             {# Logo div #}
             <div class="flex lg:flex-1 items-center ">
             <a href="{{ path('admin_dashboard') }}" class="-m-1.5 p-1.5">
@@ -155,7 +155,18 @@
             </h1>
             </div>
 
-            {# Sidebar navigation #}
+            {# Hamburger menu for mobile #}
+            <div class="md:hidden flex items-center">
+            <button id="navbar-hamburger" class="text-white focus:outline-none hover:scale-110">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            </div>
+        </nav>
+
+        {# Sidebar navigation #}
             <aside class="fixed top-0 left-0 h-screen w-64 bg-green-600 text-white shadow-lg z-40 hidden md:flex flex-col">
                 <div class="flex items-center px-6 py-4 ">
                     <img src="{{ asset('images/Asset 3.png') }}" alt="ClassBook logo" class="h-12 w-auto mr-3" />
@@ -201,17 +212,6 @@
                     </ul>
                 </nav>
             </aside>
-
-            {# Hamburger menu for mobile #}
-            <div class="md:hidden flex items-center">
-            <button id="navbar-hamburger" class="text-white focus:outline-none hover:scale-110">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-            </div>
-        </nav>
 
         {# Mobile menu dropdown #}
         <div id="mobile-menu" class="md:hidden bg-gray-100  text-green-600 px-4 py-2 absolute w-full left-0 top-20 hidden z-50">
