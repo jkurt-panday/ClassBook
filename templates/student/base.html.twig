@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}ClassBook - Student Portal{% endblock %}
+
+        <link rel="icon" href="{{ asset('/images/Asset 9.png') }}" type="image/png">
+
+        {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
+
+            <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
+            <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+            <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
+        {% endblock %}
+
+        {% block javascripts %}
+            {{ encore_entry_script_tags('app') }}
+        {% endblock %}
+    </head>
+
+    <body class="bg-gray-100">
+        {# navbar #}
+        <nav class="bg-blue-600 h-20 px-4 py-2 flex items-center justify-between shadow-lg">
+            {# Logo div #}
+            <div class="flex lg:flex-1 items-center ">
+                <a href="{{ path('app_student_dashboard') }}" class="-m-1.5 p-1.5">
+                    <img src="{{ asset('images/Asset 3.png') }}" alt="ClassBook logo" class="h-15 w-auto hover:scale-110" />
+                </a>
+                <h1 class="ml-5 text-3xl text-white font-bold hover:scale-110">
+                    <a href="{{ path('app_student_dashboard') }}">ClassBook</a>
+                </h1>
+            </div>
+
+            {# Student navigation #}
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="{{ path('app_student_dashboard') }}" class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition">
+                    Dashboard
+                </a>
+                <a href="{{ path('app_student_announcements') }}" class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition">
+                    Announcements
+                </a>
+                <a href="{{ path('app_student_profile') }}" class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition">
+                    Profile
+                </a>
+                <span class="text-white/50">|</span>
+                <a href="{{ path('app_logout') }}" class="text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition">
+                    Log Out
+                </a>
+            </div>
+
+            {# Hamburger menu for mobile #}
+            <div class="md:hidden flex items-center">
+                <button id="navbar-hamburger" class="text-white focus:outline-none hover:scale-110">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        {# Mobile menu #}
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-700 px-4 py-2">
+            <a href="{{ path('app_student_dashboard') }}" class="block text-white hover:text-blue-200 px-3 py-2 rounded-md text-base font-medium">
+                Dashboard
+            </a>
+            <a href="{{ path('app_student_announcements') }}" class="block text-white hover:text-blue-200 px-3 py-2 rounded-md text-base font-medium">
+                Announcements
+            </a>
+            <a href="{{ path('app_student_profile') }}" class="block text-white hover:text-blue-200 px-3 py-2 rounded-md text-base font-medium">
+                Profile
+            </a>
+            <a href="{{ path('app_logout') }}" class="block text-white/80 hover:text-white px-3 py-2 rounded-md text-base font-medium">
+                Log Out
+            </a>
+        </div>
+
+        {# Main content #}
+        <main class="min-h-screen">
+            {% block body %}{% endblock %}
+        </main>
+
+        {# Footer #}
+        <footer class="bg-gray-800 text-white py-4 mt-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <p class="text-gray-400">&copy; 2024 ClassBook. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Mobile menu toggle
+            // document.getElementById('navbar-hamburger').addEventListener('click', function() {
+            //     const menu = document.getElementById('mobile-menu');
+            //     menu.classList.toggle('hidden');
+            // });
+        </script>
+    </body>
+</html>

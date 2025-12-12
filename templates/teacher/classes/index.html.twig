@@ -36,7 +36,7 @@
         }
 
         .display thead th {
-            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #16A34A 0%, #16A34A 100%);
             color: white;
             font-weight: 600;
             border: none;
@@ -71,15 +71,15 @@
         }
 
         .dataTables_paginate .paginate_button:hover {
-            background: #3b82f6;
+            background: #16A34A;
             color: white;
-            border-color: #3b82f6;
+            border-color: #16A34A;
         }
 
         .dataTables_paginate .paginate_button.current {
-            background: #3b82f6;
+            background: #16A34A;
             color: white;
-            border-color: #3b82f6;
+            border-color: #16A34A;
         }
 
         .dataTables_paginate .paginate_button.disabled {
@@ -108,7 +108,7 @@
             </div>
 
             <!-- Classes Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 mb-5">
                 {% for classData in classes %}
                     <div class="class-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
                         <div class="p-6">
@@ -136,7 +136,7 @@
 
                             <div class="flex space-x-2">
                                 <a href="{{ path('teacher_class_show', {'id': classData.class.id}) }}"
-                                   class="flex-1 bg-blue-600 text-white text-center py-2 px-4 rounded-md text-sm font-medium hover:bg-blue-700 transition">
+                                   class="flex-1 bg-green-600 text-white text-center py-2 px-4 rounded-md text-sm font-medium hover:bg-blue-700 transition">
                                     View Class
                                 </a>
                             </div>
@@ -144,9 +144,9 @@
                     </div>
                 {% else %}
                     <div class="col-span-full text-center py-12">
-                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        {# <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                        </svg>
+                        </svg> #}
                         <h3 class="mt-2 text-sm font-medium text-gray-900">No classes assigned</h3>
                         <p class="mt-1 text-sm text-gray-500">You haven't been assigned to any classes yet.</p>
                     </div>
@@ -155,7 +155,7 @@
 
             <!-- Classes Table (Optional detailed view) -->
             {% if classes %}
-            <div class="bg-white shadow rounded-lg overflow-hidden">
+            <div class="bg-white shadow rounded-lg overflow-hidden mt-5">
                 <div class="px-4 py-5 sm:p-6 border-b border-gray-200">
                     <h3 class="text-lg leading-6 font-medium text-gray-900">Class Details</h3>
                     <p class="mt-1 max-w-2xl text-sm text-gray-500">Detailed view of all your assigned classes</p>

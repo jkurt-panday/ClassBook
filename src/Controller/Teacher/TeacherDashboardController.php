@@ -2,14 +2,19 @@
 
 namespace App\Controller\Teacher;
 
+use App\Form\ChangePasswordFormType;
+use App\Form\TeacherProfileFormType;
 use App\Repository\AnnouncementRepository;
 use App\Repository\ClassesRepository;
 use App\Repository\StudentsRepository;
 use App\Repository\TeachersRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 // #[Route('/teacher')]
 class TeacherDashboardController extends AbstractController
@@ -71,9 +76,13 @@ class TeacherDashboardController extends AbstractController
         ]);
     }
 
-    #[Route('/profile', name: 'teacher_profile')]
-    public function profile(TeachersRepository $teachersRepository, EntityManagerInterface $entityManager): Response
-    {
+    #[Route('/profile', name: 'teacher_profile', methods: ['GET', 'POST'])]
+    public function profile(
+        Request $request,
+        TeachersRepository $teachersRepository,
+        EntityManagerInterface $entityManager,
+        UserPasswordHasherInterface $passwordHasher
+    ): Response {
         // Get the currently authenticated user
         $user = $this->getUser();
         if (!$user) {
@@ -96,8 +105,82 @@ class TeacherDashboardController extends AbstractController
             }
         }
 
+        // Create profile edit form
+        $profileForm = $this->createForm(TeacherProfileFormType::class, $teacher);
+        $profileForm->handleRequest($request);
+
+        // Create password change form
+        $passwordForm = $this->createForm(ChangePasswordFormType::class);
+        $passwordForm->handleRequest($request);
+
+        // Handle profile update
+        if ($profileForm->isSubmitted() && $profileForm->isValid()) {
+            $entityManager->flush();
+            $this->addFlash('success', 'Profile updated successfully!');
+            return $this->redirectToRoute('teacher_profile'); // Redirect to refresh the page
+        }
+
+        // Handle password change
+        if ($passwordForm->isSubmitted() && $passwordForm->isValid()) {
+            // Get form field values directly
+            $currentPassword = $passwordForm->get('currentPassword')->getData();
+            $newPassword = $passwordForm->get('newPassword')->get('first')->getData();
+
+            // Verify current password
+            if (!$passwordHasher->isPasswordValid($user, $currentPassword)) {
+                $this->addFlash('error', 'Current password is incorrect.');
+            } else {
+                // Hash new password
+                $hashedPassword = $passwordHasher->hashPassword($user, $newPassword);
+
+                // Get the user ID and refresh from database
+                $userId = $user->getId();
+                if (!$userId) {
+                    $this->addFlash('error', 'Unable to identify user account.');
+                    return $this->redirectToRoute('teacher_profile');
+                }
+
+                // Find the user in database
+                $dbUser = $entityManager->getRepository(\App\Entity\User::class)->find($userId);
+                if (!$dbUser) {
+                    $this->addFlash('error', 'User account not found in database.');
+                    return $this->redirectToRoute('teacher_profile');
+                }
+
+                // Update password in database user entity
+                $dbUser->setPassword($hashedPassword);
+
+                // Update password in Teacher entity
+                $teacher->setPassword($hashedPassword);
+
+                // Debug: Log password change
+                error_log('Password change: User ' . $dbUser->getUsername() . ' new hash starts with: ' . substr($hashedPassword, 0, 10));
+
+                // Persist changes
+                $entityManager->persist($dbUser);
+                $entityManager->persist($teacher);
+                $entityManager->flush();
+
+                // Verify the change was saved
+                $entityManager->clear(); // Clear cache
+                $verifiedUser = $entityManager->getRepository(\App\Entity\User::class)->find($userId);
+
+                if ($passwordHasher->isPasswordValid($verifiedUser, $newPassword)) {
+                    error_log('Password verification: SUCCESS - New password saved and verified');
+                    $this->addFlash('success', 'Password changed successfully! Please log out and log back in with your new password.');
+                    return $this->redirectToRoute('app_logout'); // Force logout
+                } else {
+                    error_log('Password verification: FAILED - Password not saved correctly');
+                    $this->addFlash('error', 'Password change failed. Please try again.');
+                    return $this->redirectToRoute('teacher_profile');
+                }
+            }
+        }
+
         return $this->render('teacher/profile.html.twig', [
             'teacher' => $teacher,
+            'profileForm' => $profileForm->createView(),
+            'changePasswordForm' => $passwordForm->createView(),
         ]);
     }
 }

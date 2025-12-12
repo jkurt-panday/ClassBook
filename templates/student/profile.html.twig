@@ -1,0 +1,178 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Profile - Student Portal{% endblock %}
+
+{% block body %}
+<div class="bg-gray-50 min-h-screen">
+    <nav class="bg-green-600 shadow-lg border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <img src="{{ asset('images/Asset 9.png') }}" alt="ClassBook logo" class="h-12 w-auto" />
+                    <h1 class="ml-4 text-2xl font-extrabold text-gray-900 tracking-tight px-6 text-white">ClassBook</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="{{ path('app_student_dashboard') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-white">Dashboard</a>
+                    <a href="{{ path('app_student_announcements') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-white">Announcements</a>
+                    <a href="{{ path('app_student_profile') }}" class="text-green-700 font-bold border-b-2 border-green-600 px-3 py-2 text-sm text-white">Profile</a>
+                    
+                    <span class="text-xs text-gray-400 px-3">|</span>
+                    <a href="{{ path('app_logout') }}" class="text-black hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-black">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8 border">
+        <div class="px-4 py-6 sm:px-0">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">My Profile</h1>
+                <p class="mt-2 text-gray-600">Manage your personal information and account settings.</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% for message in app.flashes('success') %}
+                <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                    <span class="block sm:inline">{{ message }}</span>
+                </div>
+            {% endfor %}
+
+            {% for message in app.flashes('error') %}
+                <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                    <span class="block sm:inline">{{ message }}</span>
+                </div>
+            {% endfor %}
+
+            {% for message in app.flashes('warning') %}
+                <div class="mb-4 bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded relative" role="alert">
+                    <span class="block sm:inline">{{ message }}</span>
+                </div>
+            {% endfor %}
+
+            <!-- Profile Card -->
+            <div class="bg-white shadow rounded-lg py-4">
+                <div class="px-4 py-5 sm:p-6">
+                    <div class="flex items-end mb-6">
+                        <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mr-6">
+                            {# Student avatar placeholder #}
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900">{{ student.name }}</h2>
+                            <p class="text-gray-600">Student</p>
+                        </div>
+                    </div>
+
+                    <!-- Profile Information -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="px-4">
+                            <h3 class="text-lg font-medium text-gray-900 mb-4">Personal Information</h3>
+                            <dl class="space-y-4">
+                                <div class="flex justify-between">
+                                    <dt class="text-sm font-medium text-gray-500">Full Name</dt>
+                                    <dd class="text-sm text-gray-900">{{ student.name }}</dd>
+                                </div>
+                                <div class="flex justify-between">
+                                    <dt class="text-sm font-medium text-gray-500">Email Address</dt>
+                                    <dd class="text-sm text-gray-900">{{ student.email }}</dd>
+                                </div>
+                                <div class="flex justify-between">
+                                    <dt class="text-sm font-medium text-gray-500">Age</dt>
+                                    <dd class="text-sm text-gray-900">{{ student.age ?: 'Not specified' }}</dd>
+                                </div>
+                                <div class="flex justify-between">
+                                    <dt class="text-sm font-medium text-gray-500">Student ID</dt>
+                                    <dd class="text-sm text-gray-900">#{{ student.id }}</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <div class="px-4">
+                            <h3 class="text-lg font-medium text-gray-900 mb-4">Academic Information</h3>
+                            <dl class="space-y-4">
+                                <div class="flex justify-between">
+                                    <dt class="text-sm font-medium text-gray-500">Grade Level</dt>
+                                    <dd class="text-sm text-gray-900">{{ student.gradeLevel ? 'Grade ' ~ student.gradeLevel : 'Not specified' }}</dd>
+                                </div>
+                                <div class="flex justify-between">
+                                    <dt class="text-sm font-medium text-gray-500">Account Status</dt>
+                                    <dd class="text-sm text-green-600 font-medium">Active</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Profile Edit Form -->
+                    <div class="mt-8 border-t border-gray-200 pt-8">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-gray-900">Edit Profile Information</h3>
+                            <p class="text-sm text-gray-500">Update your personal information</p>
+                        </div>
+
+                        {{ form_start(profileForm, {'attr': {'class': 'space-y-4'}}) }}
+                            <div>
+                                {{ form_label(profileForm.name, 'Full Name', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                                {{ form_widget(profileForm.name, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                                {{ form_errors(profileForm.name, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
+                            </div>
+
+                            <div>
+                                {{ form_label(profileForm.email, 'Email Address', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                                {{ form_widget(profileForm.email, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                                {{ form_errors(profileForm.email, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
+                            </div>
+
+                            <div>
+                                {{ form_label(profileForm.age, 'Age', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                                {{ form_widget(profileForm.age, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                                {{ form_errors(profileForm.age, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
+                            </div>
+
+                            <div>
+                                {{ form_label(profileForm.gradeLevel, 'Grade Level', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                                {{ form_widget(profileForm.gradeLevel, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                                {{ form_errors(profileForm.gradeLevel, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
+                            </div>
+
+                            <div class="flex justify-end">
+                                {{ form_widget(profileForm.submit, {'attr': {'class': 'inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500'}}) }}
+                            </div>
+                        {{ form_end(profileForm) }}
+                    </div>
+
+                    <!-- Password Change Form -->
+                    <div class="mt-8 border-t border-gray-200 pt-8">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-gray-900">Change Password</h3>
+                            <p class="text-sm text-gray-500">Update your account password</p>
+                        </div>
+
+                        {{ form_start(changePasswordForm, {'attr': {'class': 'space-y-4'}}) }}
+                            <div>
+                                {{ form_label(changePasswordForm.currentPassword, 'Current Password', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                                {{ form_widget(changePasswordForm.currentPassword, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                                {{ form_errors(changePasswordForm.currentPassword, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
+                            </div>
+
+                            <div>
+                                {{ form_label(changePasswordForm.newPassword.first, 'New Password', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                                {{ form_widget(changePasswordForm.newPassword.first, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                                {{ form_errors(changePasswordForm.newPassword.first, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
+                            </div>
+
+                            <div>
+                                {{ form_label(changePasswordForm.newPassword.second, 'Confirm New Password', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
+                                {{ form_widget(changePasswordForm.newPassword.second, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
+                                {{ form_errors(changePasswordForm.newPassword.second, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
+                            </div>
+
+                            <div class="flex justify-end">
+                                {{ form_widget(changePasswordForm.submit, {'attr': {'class': 'inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500'}}) }}
+                            </div>
+                        {{ form_end(changePasswordForm) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

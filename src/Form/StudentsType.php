@@ -9,6 +9,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 
 class StudentsType extends AbstractType
 {
@@ -42,7 +44,7 @@ class StudentsType extends AbstractType
                 'placeholder' => 'Enter student grade level',
                 'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]',
                 'min' => 1,
-                'max' => 6,
+                'max' => 12,
             ],
             ]);
 

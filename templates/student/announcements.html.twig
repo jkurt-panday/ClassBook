@@ -48,7 +48,7 @@
 
 {% block body %}
 <div class="min-h-screen bg-gray-50">
-    <nav class="bg-green-600 shadow-lg border-b border-gray-100">
+     <nav class="bg-green-600 shadow-lg border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <div class="flex items-center">
@@ -58,6 +58,7 @@
                 <div class="flex items-center space-x-6">
                     <a href="{{ path('app_student_dashboard') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-white">Dashboard</a>
                     <a href="{{ path('app_student_announcements') }}" class="text-green-700 font-bold border-b-2 border-green-600 px-3 py-2 text-sm text-white">Announcements</a>
+                    <a href="{{ path('app_student_profile') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-white">Profile</a>
                     
                     <span class="text-xs text-gray-400 px-3">|</span>
                     <a href="{{ path('app_logout') }}" class="text-black hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-black">Logout</a>

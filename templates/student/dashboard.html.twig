@@ -41,6 +41,7 @@
                 <div class="flex items-center space-x-6">
                     <a href="{{ path('app_student_dashboard') }}" class="text-green-700 font-bold border-b-2 border-green-600 px-3 py-2 text-sm text-white">Dashboard</a>
                     <a href="{{ path('app_student_announcements') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-white">Announcements</a>
+                    <a href="{{ path('app_student_profile') }}" class="text-gray-600 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-white">Profile</a>
                     
                     <span class="text-xs text-gray-400 px-3">|</span>
                     <a href="{{ path('app_logout') }}" class="text-black hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150 text-black">Logout</a>
@@ -73,8 +74,8 @@
                     </div>
                 </div>
 
-                <div class="bg-white overflow-hidden shadow-xl rounded-xl announcement-card border-l-4 border-blue-600">
-                    <div class="p-6">
+                {# <div class="bg-white overflow-hidden shadow-xl rounded-xl announcement-card border-l-4 border-blue-600">
+                    <div class="p-6 border">
                         <div class="flex items-start">
                             <div class="flex-shrink-0 p-3 bg-blue-100 rounded-full">
                                 <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,7 +90,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> #}
 
                 {# <div class="bg-white overflow-hidden shadow-xl rounded-xl announcement-card border-l-4 border-purple-600">
                     <div class="p-6">
