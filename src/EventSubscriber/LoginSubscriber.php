@@ -11,7 +11,11 @@ use Symfony\Component\Security\Http\Event\LogoutEvent;
 class LoginSubscriber implements EventSubscriberInterface
 {
     private ActivityLogger $activityLogger;
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> parent of b88ca9e (added the password for the students)
     public function __construct(ActivityLogger $activityLogger)
     {
         $this->activityLogger = $activityLogger;
@@ -21,15 +25,31 @@ class LoginSubscriber implements EventSubscriberInterface
     {
         $user = $event->getUser();
         if ($user instanceof User) {
+<<<<<<< HEAD
             $this->activityLogger->logLogin($user);
+=======
+            $this->activityLogger->log(
+                'User Login',
+                'User ID: ' . $user->getId() . ', Username: ' . $user->getUserIdentifier()
+            );
+>>>>>>> parent of b88ca9e (added the password for the students)
         }
     }
 
     public function onLogout(LogoutEvent $event)
     {
+<<<<<<< HEAD
         $token = $event->getToken();
         if ($token && $token->getUser() instanceof User) {
             $this->activityLogger->logLogout($token->getUser());
+=======
+        $user = $event->getToken()->getUser();
+        if ($user instanceof User) {
+            $this->activityLogger->log(
+                'User Logout',
+                'User ID: ' . $user->getId() . ', Username: ' . $user->getUserIdentifier()
+            );
+>>>>>>> parent of b88ca9e (added the password for the students)
         }
     }
 

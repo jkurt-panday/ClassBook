@@ -45,7 +45,7 @@ final class StudentsController extends AbstractController
     #[Route('/{id}', name: 'app_students_show', methods: ['GET'])]
     public function show(Students $student): Response
     {
-        return $this->render('admin/students/show.html.twig', [
+        return $this->render('admin///students/show.html.twig', [
             'student' => $student,
         ]);
     }
@@ -57,13 +57,6 @@ final class StudentsController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Handle password update - if password field is empty, keep existing password
-            $passwordData = $form->get('password')->getData();
-            if (empty($passwordData)) {
-                // Keep the existing password if no new password is provided
-                $student->setPassword($student->getPassword());
-            }
-
             $entityManager->flush();
 
             return $this->redirectToRoute('app_students_index', [], Response::HTTP_SEE_OTHER);

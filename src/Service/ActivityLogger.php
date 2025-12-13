@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Entity\ActivityLog;
+<<<<<<< HEAD
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -174,5 +175,44 @@ class ActivityLogger
     public function logCustom(string $action, string $description, ?User $user = null): void
     {
         $this->log($action, $description, $user);
+=======
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\RequestStack;
+
+class ActivityLogger 
+{
+    private $em;
+    private $security;
+    private $requestStack;
+
+    public function __construct(
+        EntityManagerInterface $em, Security $security, RequestStack $requestStack
+    ) {
+        $this->em = $em;
+        $this->security = $security;
+        $this->requestStack = $requestStack;
+    }
+
+    public function log(string $action, ?string $setTargetData = null)
+    {
+        $user = $this->security->getUser();
+        $request = $this->requestStack->getCurrentRequest();
+
+        $log = new ActivityLog();
+        $log->setAction($action);
+        $log->setTargetData($setTargetData);
+        $log->setCreatedAt(new DateTime());
+        $log->setIpAddress($request?->getClientIp());
+
+        if ($user) {
+            $log->setUser($user);
+            $log->setUsername($user->getUserIdentifier());
+            $log->setRole(implode(',', $user->getRoles()));
+        }
+
+        $this->em->persist($log);
+        $this->em->flush();
+>>>>>>> parent of b88ca9e (added the password for the students)
     }
 }
