@@ -1,0 +1,178 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Activity Logs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* DataTables custom styling */
+        .dataTables_wrapper {
+            margin-top: 20px;
+        }
+
+        .dataTables_length, .dataTables_info, .dataTables_paginate {
+            margin-bottom: 15px;
+        }
+
+        .dataTables_filter input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-left: 8px;
+        }
+
+        .dataTables_length select {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 6px;
+        }
+
+        /* Custom table styling */
+        .display {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .display thead th {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 16px 24px;
+        }
+
+        .display tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .display tbody tr:hover {
+            background-color: #f0fdf4;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .display tbody td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 24px;
+        }
+
+        /* DataTables pagination styling */
+        .dataTables_paginate .paginate_button {
+            padding: 8px 12px;
+            margin: 0 2px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dataTables_paginate .paginate_button:hover {
+            background: #16a34a;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .dataTables_paginate .paginate_button.current {
+            background: #16a34a;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="p-6">
+        <div class="flex items-center justify-between mb-4 ">
+            <h1 class="text-3xl font-bold mb-6 text-green-600">
+                Activity Logs
+            </h1>
+        </div>
+    
+
+    <div class="container mx-auto px-4 py-8">
+        
+        <div class="overflow-x-auto bg-white rounded-lg shadow-md">
+            <table id="activity-logs-table" class="min-w-full divide-y divide-gray-200 dataTable display nowrap">
+                <thead class="bg-green-100">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">User</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Role</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Action</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Target Data</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">IP Address</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-white uppercase tracking-wider">Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                        <tr class="hover:bg-green-50">
+                            <td class="px-4 py-2">{{ log.user ? log.user.username : log.username }}</td>
+                            <td class="px-4 py-2">{{ log.role }}</td>
+                            <td class="px-4 py-2">{{ log.action }}</td>
+                            <td class="px-4 py-2">{{ log.targetData ?: '-' }}</td>
+                            <td class="px-4 py-2">{{ log.ipAddress }}</td>
+                            <td class="px-4 py-2 whitespace-nowrap">{{ log.createAt|date('Y-m-d H:i:s') }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="px-4 py-4 text-center text-gray-500">No activity logs found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+
+    {# jQuery and DataTables JS #}
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Destroy any existing DataTable instance first
+            if ($.fn.DataTable.isDataTable('#activity-logs-table')) {
+                $('#activity-logs-table').DataTable().destroy();
+            }
+
+            // Initialize DataTable
+            $('#activity-logs-table').DataTable({
+                pageLength: 10,
+                lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                responsive: true,
+                order: [[5, 'desc']],
+                language: {
+                    search: "Search logs:",
+                    lengthMenu: "Show _MENU_ logs per page",
+                    info: "Showing _START_ to _END_ of _TOTAL_ logs",
+                    infoEmpty: "No logs found",
+                    infoFiltered: "(filtered from _MAX_ total logs)",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                },
+                columnDefs: [
+                    // No actions column, so skip orderable targeting
+                ],
+                initComplete: function() {
+                    // Custom focus style for inputs
+                    $('.dataTables_length select, .dataTables_filter input').addClass('focus:ring-2 focus:ring-green-500 focus:border-green-500');
+                }
+            });
+        });
+    </script>
+{% endblock %}

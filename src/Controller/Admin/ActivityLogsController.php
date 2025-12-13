@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Admin;
 
 use App\Repository\ActivityLogRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -8,10 +8,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/activity-logs')]
-class ActivityLogsController extends AbstractController
+#[Route('/admin/activity-logs')]
+final class ActivityLogsController extends AbstractController
 {
-    #[Route('/', name: 'app_activity_logs', methods: ['GET'])]
+    #[Route('/', name: 'admin_activity_logs', methods: ['GET'])]
     public function index(Request $request, ActivityLogRepository $activityLogRepository): Response
     {
         $action = $request->query->get('action');
@@ -21,7 +21,7 @@ class ActivityLogsController extends AbstractController
 
         $logs = $activityLogRepository->findByFilters($action, $role, $dateFrom, $dateTo);
 
-        return $this->render('activity_log/index.html.twig', [
+        return $this->render('admin/activity_logs/index.html.twig', [
             'logs' => $logs,
             'filters' => [
                 'action' => $action,
