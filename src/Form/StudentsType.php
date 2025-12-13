@@ -39,13 +39,21 @@ class StudentsType extends AbstractType
             ],
             ])
             ->add('grade_level', IntegerType::class, [
-            'label' => 'Grade Level',
-            'attr' => [ 
-                'placeholder' => 'Enter student grade level',
-                'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]',
-                'min' => 1,
-                'max' => 12,
-            ],
+                'label' => 'Grade Level',
+                'attr' => [
+                    'placeholder' => 'Enter student grade level',
+                    'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]',
+                    'min' => 1,
+                    'max' => 12,
+                ],
+            ])
+            ->add('password', PasswordType::class, [
+                'label' => 'Password',
+                'required' => false,
+                'attr' => [
+                    'placeholder' => 'Leave blank to keep current password',
+                    'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#27AE60]'
+                ],
             ]);
 
         
