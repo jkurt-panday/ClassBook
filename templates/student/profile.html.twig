@@ -127,11 +127,11 @@
                                 {{ form_errors(profileForm.age, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
                             </div>
 
-                            <div>
+                            {# <div>
                                 {{ form_label(profileForm.gradeLevel, 'Grade Level', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
                                 {{ form_widget(profileForm.gradeLevel, {'attr': {'class': 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500'}}) }}
                                 {{ form_errors(profileForm.gradeLevel, {'attr': {'class': 'mt-1 text-sm text-red-600'}}) }}
-                            </div>
+                            </div> #}
 
                             <div class="flex justify-end">
                                 {{ form_widget(profileForm.submit, {'attr': {'class': 'inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500'}}) }}
