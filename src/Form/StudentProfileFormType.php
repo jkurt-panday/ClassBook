@@ -73,28 +73,28 @@ class StudentProfileFormType extends AbstractType
                     'placeholder' => 'Enter your age'
                 ],
             ])
-            ->add('gradeLevel', ChoiceType::class, [
-                'label' => 'Grade Level',
-                'choices' => [
-                    'Grade 1' => 1,
-                    'Grade 2' => 2,
-                    'Grade 3' => 3,
-                    'Grade 4' => 4,
-                    'Grade 5' => 5,
-                    'Grade 6' => 6,
-                    'Grade 7' => 7,
-                    'Grade 8' => 8,
-                    'Grade 9' => 9,
-                    'Grade 10' => 10,
-                    'Grade 11' => 11,
-                    'Grade 12' => 12,
-                ],
-                'required' => false,
-                'placeholder' => 'Select your grade level',
-                'attr' => [
-                    'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500',
-                ],
-            ])
+            // ->add('gradeLevel', ChoiceType::class, [
+            //     'label' => 'Grade Level',
+            //     'choices' => [
+            //         'Grade 1' => 1,
+            //         'Grade 2' => 2,
+            //         'Grade 3' => 3,
+            //         'Grade 4' => 4,
+            //         'Grade 5' => 5,
+            //         'Grade 6' => 6,
+            //         'Grade 7' => 7,
+            //         'Grade 8' => 8,
+            //         'Grade 9' => 9,
+            //         'Grade 10' => 10,
+            //         'Grade 11' => 11,
+            //         'Grade 12' => 12,
+            //     ],
+            //     'required' => false,
+            //     'placeholder' => 'Select your grade level',
+            //     'attr' => [
+            //         'class' => 'w-full px-4 py-2 mb-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500',
+            //     ],
+            // ])
             ->add('submit', SubmitType::class, [
                 'label' => 'Update Profile',
                 'attr' => [
