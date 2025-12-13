@@ -40,7 +40,7 @@ class ActivityLog
 
     public function __construct()
     {
-        $this->createAt = new \DateTime();
+        $this->createAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -119,8 +119,15 @@ class ActivityLog
         return $this->createAt;
     }
 
-    public function setCreateAt(\DateTimeImmutable $createAt): static
+    /**
+     * Accept either DateTimeImmutable or DateTime for $createAt,
+     * and always cast/convert to DateTimeImmutable.
+     */
+    public function setCreateAt(\DateTimeInterface $createAt = null): static
     {
+        if ($createAt instanceof \DateTime && !($createAt instanceof \DateTimeImmutable)) {
+            $createAt = \DateTimeImmutable::createFromMutable($createAt);
+        }
         $this->createAt = $createAt;
         return $this;
     }

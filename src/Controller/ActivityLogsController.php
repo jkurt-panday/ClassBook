@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/activity-logs')]
-class ActivityLogController extends AbstractController
+class ActivityLogsController extends AbstractController
 {
     #[Route('/', name: 'app_activity_logs', methods: ['GET'])]
     public function index(Request $request, ActivityLogRepository $activityLogRepository): Response
