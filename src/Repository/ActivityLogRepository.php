@@ -18,6 +18,37 @@ class ActivityLogRepository extends ServiceEntityRepository
     }
 
     /**
+     * Find activity logs by filters (alternative method)
+     */
+    public function findByFilters(?string $action, ?string $role, ?string $dateFrom, ?string $dateTo): array
+    {
+        $qb = $this->createQueryBuilder('a')
+            ->orderBy('a.createAt', 'DESC');
+
+        if ($action) {
+            $qb->andWhere('a.action = :action')
+                ->setParameter('action', $action);
+        }
+
+        if ($role) {
+            $qb->andWhere('a.role LIKE :role')
+                ->setParameter('role', '%' . $role . '%');
+        }
+
+        if ($dateFrom) {
+            $qb->andWhere('a.createAt >= :date_from')
+                ->setParameter('date_from', new \DateTime($dateFrom . ' 00:00:00'));
+        }
+
+        if ($dateTo) {
+            $qb->andWhere('a.createAt <= :date_to')
+                ->setParameter('date_to', new \DateTime($dateTo . ' 23:59:59'));
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
+    /**
      * Find activity logs with optional filters
      */
     public function findFiltered(array $filters = []): array

@@ -4,20 +4,31 @@ namespace App\Controller;
 
 use App\Repository\ActivityLogRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/activity-logs')]
-final class ActivityLogsController extends AbstractController
+class ActivityLogController extends AbstractController
 {
     #[Route('/', name: 'app_activity_logs', methods: ['GET'])]
-    public function index(ActivityLogRepository $activityLogRepository): Response
+    public function index(Request $request, ActivityLogRepository $activityLogRepository): Response
     {
-        $logs = $activityLogRepository->findBy([], ['createAt' => 'DESC']);
+        $action = $request->query->get('action');
+        $role = $request->query->get('role');
+        $dateFrom = $request->query->get('date_from');
+        $dateTo = $request->query->get('date_to');
 
-        return $this->render('activity_logs/index.html.twig', [
-            'controller_name' => 'ActivityLogsController',
+        $logs = $activityLogRepository->findByFilters($action, $role, $dateFrom, $dateTo);
+
+        return $this->render('activity_log/index.html.twig', [
             'logs' => $logs,
+            'filters' => [
+                'action' => $action,
+                'role' => $role,
+                'date_from' => $dateFrom,
+                'date_to' => $dateTo,
+            ],
         ]);
     }
 }

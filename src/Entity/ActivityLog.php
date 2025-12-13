@@ -40,7 +40,7 @@ class ActivityLog
 
     public function __construct()
     {
-        $this->createAt = new \DateTimeImmutable();
+        $this->createAt = new \DateTime();
     }
 
     public function getId(): ?int
