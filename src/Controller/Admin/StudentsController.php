@@ -10,7 +10,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Service\ActivityLogger;
 
 #[Route('/admin/students')]
 final class StudentsController extends AbstractController
@@ -24,7 +23,7 @@ final class StudentsController extends AbstractController
     }
 
     #[Route('/new', name: 'app_students_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager, ActivityLogger $activitylogger): Response
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $student = new Students();
         $form = $this->createForm(StudentsType::class, $student);
@@ -33,11 +32,6 @@ final class StudentsController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($student);
             $entityManager->flush();
-
-            $activitylogger->log(
-                'Created student',
-                'Student Id: ' . $student->getId()
-            );
 
             return $this->redirectToRoute('app_students_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -57,18 +51,13 @@ final class StudentsController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_students_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Students $student, EntityManagerInterface $entityManager, ActivityLogger $activitylogger): Response
+    public function edit(Request $request, Students $student, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(StudentsType::class, $student);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-
-            $activitylogger->log(
-                'Updated student',
-                'Student Id: ' . $student->getId()
-            );
 
             return $this->redirectToRoute('app_students_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -80,16 +69,11 @@ final class StudentsController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_students_delete', methods: ['POST'])]
-    public function delete(Request $request, Students $student, EntityManagerInterface $entityManager, ActivityLogger $activitylogger): Response
+    public function delete(Request $request, Students $student, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$student->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($student);
             $entityManager->flush();
-
-            $activitylogger->log(
-                'Deleted student',
-                'Student Id: ' . $student->getId()
-            );
         }
 
         return $this->redirectToRoute('app_students_index', [], Response::HTTP_SEE_OTHER);
