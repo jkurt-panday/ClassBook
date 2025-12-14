@@ -16,7 +16,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class TeacherAnnouncementController extends AbstractController
 {
     #[Route('', name: 'teacher_announcements')]
-    public function index(AnnouncementRepository $announcementRepository, TeachersRepository $teachersRepository): Response
+    public function index(AnnouncementRepository $announcementRepository, TeachersRepository $teachersRepository, EntityManagerInterface $entityManager): Response
     {
         // Get the currently authenticated user
         $user = $this->getUser();
@@ -93,7 +93,7 @@ class TeacherAnnouncementController extends AbstractController
     }
 
     #[Route('/{id}', name: 'teacher_announcements_show', methods: ['GET'])]
-    public function show(Announcement $announcement, TeachersRepository $teachersRepository): Response
+    public function show(Announcement $announcement, TeachersRepository $teachersRepository, EntityManagerInterface $entityManager): Response
     {
         // Get the currently authenticated user
         $user = $this->getUser();

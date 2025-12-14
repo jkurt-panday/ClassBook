@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
+use App\Service\ActivityLogger;
 
 class StudentDashboardController extends AbstractController
 {
@@ -42,7 +43,8 @@ class StudentDashboardController extends AbstractController
         Request $request,
         StudentsRepository $studentsRepository,
         EntityManagerInterface $entityManager,
-        UserPasswordHasherInterface $passwordHasher
+        UserPasswordHasherInterface $passwordHasher, 
+        ActivityLogger $activitylogger
     ): Response {
         // Get the currently authenticated user
         $user = $this->getUser();
@@ -77,6 +79,12 @@ class StudentDashboardController extends AbstractController
         // Handle profile update
         if ($profileForm->isSubmitted() && $profileForm->isValid()) {
             $entityManager->flush();
+
+            $activitylogger->log(
+                'Updated profile',
+                'Profile ID: ' . $user->getId()
+            );
+
             $this->addFlash('success', 'Profile updated successfully!');
             return $this->redirectToRoute('app_student_profile'); // Redirect to refresh the page
         }
@@ -121,6 +129,11 @@ class StudentDashboardController extends AbstractController
                 $entityManager->persist($dbUser);
                 $entityManager->persist($student);
                 $entityManager->flush();
+
+                $activitylogger->log(
+                    'Updated password',
+                    'Profile ID: ' . $user->getId()
+                );
 
                 // Verify the change was saved
                 $entityManager->clear(); // Clear cache
