@@ -20,7 +20,8 @@ class LoginSubscriber implements EventSubscriberInterface
 
     public function onLoginSuccessEvent(LoginSuccessEvent $event): void
     {
-        $user = $event->getUser();
+        // $user = $event->getUser();
+        $user = new User();
         if ($user instanceof User) {
             $this->activitylogger->log(
                 'User Login',
@@ -31,8 +32,10 @@ class LoginSubscriber implements EventSubscriberInterface
 
     public function onLogout(LogoutEvent $event)
     {
-        $user = $event->getToken()->getUser();
-        if ($user instanceof User) {
+        // $user = $event->getToken()->getUser();
+        // if ($user instanceof User) {
+        $user = new User();
+        if ($event->getToken()) {
             $this->activitylogger->log(
                 'User Logout',
                 'User ID: ' . $user->getId() . ', Username: ' . $user->getUserIdentifier()
